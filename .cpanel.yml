@@ -1,5 +1,5 @@
 ---
 deployment:
   tasks:
-    - export DEPLOYPATH=/home/prizeird/public_html/
+    - export DEPLOYPATH=/home/prizeird/public_html/bazz.prizeirdresult.com
     - /bin/cp * $DEPLOYPATH
