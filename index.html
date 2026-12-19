@@ -1,120 +1,290 @@
-<!-- index.html -->
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ne">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Quick Price</title>
+  <meta name="theme-color" content="#f8fafc" />
+  <meta name="description" content="Explore interesting Nepali stories, lifestyle tips and trending articles." />
+  <title>Quick Price | Trending Stories</title>
+
   <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .story-slider {
+      scroll-behavior: smooth;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+
+    .story-slider::-webkit-scrollbar {
+      display: none;
+    }
+
+    .story-card {
+      scroll-snap-align: start;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .story-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 35px rgba(15, 23, 42, 0.12);
+    }
+
+    .story-card img {
+      transition: transform 0.5s ease;
+    }
+
+    .story-card:hover img {
+      transform: scale(1.05);
+    }
+
+    .progress-segment {
+      transition: background-color 0.3s ease;
+    }
+  </style>
 </head>
-<body class="bg-gray-100 text-gray-800">
- <div class="flex overflow-x-auto space-x-4 p-4 bg-gray-100">
-  <!-- Card Template -->
-  <div class="min-w-[200px] bg-white rounded-lg shadow-md relative overflow-hidden">
-    <img src="https://www.onlinekhabar.com/wp-content/uploads/2025/06/AI-vs-Human-768x512.jpg" alt="Image 1" class="w-full h-48 object-cover" />
-    <div class="absolute top-2 right-2 bg-white text-xs text-blue-600 font-semibold px-2 py-0.5 rounded">
-      6 STORIES
-    </div>
-    <div class="p-3">
-      <p class="text-sm font-semibold leading-snug text-gray-800">
-        ५ सर्वोत्तम पेय, जुन घरमै बनाउन सकिन्छ
-      </p>
-    </div>
-    <div class="flex justify-between px-2 pb-2">
-      <div class="h-1 w-1/6 bg-gray-300 rounded"></div>
-      <div class="h-1 w-1/6 bg-gray-300 rounded"></div>
-      <div class="h-1 w-1/6 bg-gray-300 rounded"></div>
-      <div class="h-1 w-1/6 bg-gray-300 rounded"></div>
-      <div class="h-1 w-1/6 bg-gray-300 rounded"></div>
-      <div class="h-1 w-1/6 bg-gray-300 rounded"></div>
-    </div>
-  </div>
 
-  <!-- Repeat the same card 4 more times with updated content -->
-  <!-- Card 2 -->
-  <div class="min-w-[200px] bg-white rounded-lg shadow-md relative overflow-hidden">
-    <img src="https://www.onlinekhabar.com/wp-content/uploads/2025/06/AI-vs-Human-768x512.jpg" alt="Image 2" class="w-full h-48 object-cover" />
-    <div class="absolute top-2 right-2 bg-white text-xs text-blue-600 font-semibold px-2 py-0.5 rounded">
-      6 STORIES
-    </div>
-    <div class="p-3">
-      <p class="text-sm font-semibold leading-snug text-gray-800">
-        चाँदीको औंठी किन लगाउने ?
-      </p>
-    </div>
-    <div class="flex justify-between px-2 pb-2">
-      <div class="h-1 w-1/6 bg-gray-300 rounded"></div>
-      <div class="h-1 w-1/6 bg-gray-300 rounded"></div>
-      <div class="h-1 w-1/6 bg-gray-300 rounded"></div>
-      <div class="h-1 w-1/6 bg-gray-300 rounded"></div>
-      <div class="h-1 w-1/6 bg-gray-300 rounded"></div>
-      <div class="h-1 w-1/6 bg-gray-300 rounded"></div>
-    </div>
-  </div>
+<body class="min-h-screen bg-slate-50 text-slate-800">
 
-  <!-- Card 3 -->
-  <div class="min-w-[200px] bg-white rounded-lg shadow-md relative overflow-hidden">
-    <img src="https://www.onlinekhabar.com/wp-content/uploads/2025/06/AI-vs-Human-768x512.jpg" alt="Image 3" class="w-full h-48 object-cover" />
-    <div class="absolute top-2 right-2 bg-white text-xs text-blue-600 font-semibold px-2 py-0.5 rounded">
-      7 STORIES
-    </div>
-    <div class="p-3">
-      <p class="text-sm font-semibold leading-snug text-gray-800">
-        गलत सिरानीमा सुतेँ के हुन्छ ?
-      </p>
-    </div>
-    <div class="flex justify-between px-2 pb-2">
-      <div class="h-1 w-1/6 bg-gray-300 rounded"></div>
-      <div class="h-1 w-1/6 bg-gray-300 rounded"></div>
-      <div class="h-1 w-1/6 bg-gray-300 rounded"></div>
-      <div class="h-1 w-1/6 bg-gray-300 rounded"></div>
-      <div class="h-1 w-1/6 bg-gray-300 rounded"></div>
-      <div class="h-1 w-1/6 bg-gray-300 rounded"></div>
-    </div>
-  </div>
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
 
-  <!-- Card 4 -->
-  <div class="min-w-[200px] bg-white rounded-lg shadow-md relative overflow-hidden">
-    <img src="https://www.onlinekhabar.com/wp-content/uploads/2025/06/AI-vs-Human-768x512.jpg" alt="Image 4" class="w-full h-48 object-cover" />
-    <div class="absolute top-2 right-2 bg-white text-xs text-blue-600 font-semibold px-2 py-0.5 rounded">
-      7 STORIES
-    </div>
-    <div class="p-3">
-      <p class="text-sm font-semibold leading-snug text-gray-800">
-        ७ खानेकुरा, जुन खाली पेटमा खान हुँदैन
-      </p>
-    </div>
-    <div class="flex justify-between px-2 pb-2">
-      <div class="h-1 w-1/6 bg-gray-300 rounded"></div>
-      <div class="h-1 w-1/6 bg-gray-300 rounded"></div>
-      <div class="h-1 w-1/6 bg-gray-300 rounded"></div>
-      <div class="h-1 w-1/6 bg-gray-300 rounded"></div>
-      <div class="h-1 w-1/6 bg-gray-300 rounded"></div>
-      <div class="h-1 w-1/6 bg-gray-300 rounded"></div>
-    </div>
-  </div>
+    <!-- Section Header -->
+    <section aria-labelledby="stories-heading">
 
-  <!-- Card 5 -->
-  <div class="min-w-[200px] bg-white rounded-lg shadow-md relative overflow-hidden">
-    <img src="https://www.onlinekhabar.com/wp-content/uploads/2025/06/AI-vs-Human-768x512.jpg" alt="Image 5" class="w-full h-48 object-cover" />
-    <div class="absolute top-2 right-2 bg-white text-xs text-blue-600 font-semibold px-2 py-0.5 rounded">
-      7 STORIES
-    </div>
-    <div class="p-3">
-      <p class="text-sm font-semibold leading-snug text-gray-800">
-        पुरुष सौन्दर्य : दाहि थेरापिस्का
-      </p>
-    </div>
-    <div class="flex justify-between px-2 pb-2">
-      <div class="h-1 w-1/6 bg-gray-300 rounded"></div>
-      <div class="h-1 w-1/6 bg-gray-300 rounded"></div>
-      <div class="h-1 w-1/6 bg-gray-300 rounded"></div>
-      <div class="h-1 w-1/6 bg-gray-300 rounded"></div>
-      <div class="h-1 w-1/6 bg-gray-300 rounded"></div>
-      <div class="h-1 w-1/6 bg-gray-300 rounded"></div>
-    </div>
-  </div>
-</div>
+      <div class="flex items-center justify-between mb-6">
+
+        <div>
+          <div class="flex items-center gap-2 mb-2">
+            <span class="w-2 h-2 rounded-full bg-blue-600"></span>
+            <span class="text-xs font-bold uppercase tracking-widest text-blue-600">
+              Explore & Discover
+            </span>
+          </div>
+
+          <h1 id="stories-heading"
+              class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
+            Trending Stories
+          </h1>
+
+          <p class="text-sm text-slate-500 mt-1">
+            Discover interesting stories and helpful tips.
+          </p>
+        </div>
+
+        <!-- Navigation -->
+        <div class="hidden sm:flex items-center gap-2">
+          <button
+            id="prevBtn"
+            aria-label="Previous stories"
+            class="w-10 h-10 flex items-center justify-center rounded-full border border-slate-200 bg-white hover:bg-blue-600 hover:text-white transition">
+            &#8592;
+          </button>
+
+          <button
+            id="nextBtn"
+            aria-label="Next stories"
+            class="w-10 h-10 flex items-center justify-center rounded-full border border-slate-200 bg-white hover:bg-blue-600 hover:text-white transition">
+            &#8594;
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Story Slider -->
+      <div
+        id="storySlider"
+        class="story-slider flex gap-4 overflow-x-auto pb-5"
+        aria-label="Trending stories"
+      >
+      </div>
+
+      <!-- Slider Footer -->
+      <div class="flex items-center justify-between">
+
+        <p class="text-xs text-slate-400">
+          Swipe to explore more stories
+        </p>
+
+        <div id="sliderProgress" class="flex gap-1.5"
+             aria-label="Story slider progress">
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <script>
+    // =====================================
+    // Story Data
+    // =====================================
+
+    const stories = [
+      {
+        title: "५ सर्वोत्तम पेय, जुन घरमै बनाउन सकिन्छ",
+        count: 6,
+        image: "https://www.onlinekhabar.com/wp-content/uploads/2025/06/AI-vs-Human-768x512.jpg"
+      },
+      {
+        title: "चाँदीको औंठी किन लगाउने ?",
+        count: 6,
+        image: "https://www.onlinekhabar.com/wp-content/uploads/2025/06/AI-vs-Human-768x512.jpg"
+      },
+      {
+        title: "गलत सिरानीमा सुतेँ के हुन्छ ?",
+        count: 7,
+        image: "https://www.onlinekhabar.com/wp-content/uploads/2025/06/AI-vs-Human-768x512.jpg"
+      },
+      {
+        title: "७ खानेकुरा, जुन खाली पेटमा खान हुँदैन",
+        count: 7,
+        image: "https://www.onlinekhabar.com/wp-content/uploads/2025/06/AI-vs-Human-768x512.jpg"
+      },
+      {
+        title: "पुरुष सौन्दर्य : दाहि थेरापिस्का",
+        count: 7,
+        image: "https://www.onlinekhabar.com/wp-content/uploads/2025/06/AI-vs-Human-768x512.jpg"
+      }
+    ];
+
+    // =====================================
+    // Render Stories
+    // =====================================
+
+    const slider = document.getElementById("storySlider");
+    const progress = document.getElementById("sliderProgress");
+
+    stories.forEach((story, index) => {
+
+      const card = document.createElement("article");
+
+      card.className = `
+        story-card
+        relative
+        flex-none
+        w-[230px]
+        sm:w-[250px]
+        bg-white
+        rounded-2xl
+        overflow-hidden
+        border border-slate-100
+        shadow-sm
+        cursor-pointer
+      `;
+
+      const image = document.createElement("img");
+      image.src = story.image;
+      image.alt = story.title;
+      image.loading = index === 0 ? "eager" : "lazy";
+      image.decoding = "async";
+      image.className = "w-full h-44 object-cover";
+
+      const imageWrapper = document.createElement("div");
+      imageWrapper.className = "relative overflow-hidden";
+
+      const badge = document.createElement("span");
+      badge.className = `
+        absolute top-3 right-3
+        bg-white/95 backdrop-blur
+        text-blue-600 text-xs font-bold
+        px-3 py-1.5 rounded-full shadow-sm
+      `;
+      badge.textContent = `${story.count} STORIES`;
+
+      imageWrapper.append(image, badge);
+
+      const content = document.createElement("div");
+      content.className = "p-4";
+
+      const title = document.createElement("h2");
+      title.className = `
+        text-sm font-bold leading-6
+        text-slate-800
+        min-h-[48px]
+        line-clamp-2
+      `;
+      title.textContent = story.title;
+
+      content.appendChild(title);
+
+      // Story progress indicators
+      const indicatorWrapper = document.createElement("div");
+      indicatorWrapper.className = "flex gap-1 px-4 pb-4";
+
+      for (let i = 0; i < 6; i++) {
+        const segment = document.createElement("span");
+
+        segment.className = `
+          progress-segment
+          h-1 flex-1 rounded-full
+          ${i === 0 ? "bg-blue-600" : "bg-slate-200"}
+        `;
+
+        indicatorWrapper.appendChild(segment);
+      }
+
+      card.append(imageWrapper, content, indicatorWrapper);
+      slider.appendChild(card);
+    });
+
+    // =====================================
+    // Slider Navigation
+    // =====================================
+
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      slider.scrollBy({
+        left: 270,
+        behavior: "smooth"
+      });
+    });
+
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      slider.scrollBy({
+        left: -270,
+        behavior: "smooth"
+      });
+    });
+
+    // =====================================
+    // Progress Indicator
+    // =====================================
+
+    stories.forEach(() => {
+      const dot = document.createElement("span");
+      dot.className = "w-2 h-2 rounded-full bg-slate-300";
+      progress.appendChild(dot);
+    });
+
+    function updateProgress() {
+      const maxScroll = slider.scrollWidth - slider.clientWidth;
+
+      const currentIndex = maxScroll > 0
+        ? Math.round(
+            (slider.scrollLeft / maxScroll) * (stories.length - 1)
+          )
+        : 0;
+
+      [...progress.children].forEach((dot, index) => {
+        dot.className = `
+          h-2 rounded-full transition-all duration-300
+          ${index === currentIndex
+            ? "w-5 bg-blue-600"
+            : "w-2 bg-slate-300"}
+        `;
+      });
+    }
+
+    slider.addEventListener("scroll", updateProgress);
+    window.addEventListener("resize", updateProgress);
+
+    updateProgress();
+  </script>
 
 </body>
 </html>
