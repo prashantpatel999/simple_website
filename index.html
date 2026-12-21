@@ -1,160 +1,870 @@
+
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VoltVan – Electric van booking</title>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com/3.4.17"></script>
-<script>
-const v=n=>`var(--${n})`;
-tailwind.config={theme:{extend:{
- fontFamily:{sans:['Sora','system-ui','sans-serif']},
- colors:{bg:v('bg'),card:v('card'),ink:v('ink'),plum:'#32143d',brand:'#c2500a',glow:'#ffb057'},
- keyframes:{slide:{from:{transform:'translateX(100%)'}},up:{from:{opacity:0,transform:'translateY(24px)'}},drive:{from:{transform:'translateX(-150%)'}},road:{to:{backgroundPositionX:'-80px'}},rise:{from:{transform:'translateY(200px)'}}},
- animation:{slide:'slide .4s ease-out',up:'up .5s ease-out backwards',drive:'drive 1.6s ease-out backwards',road:'road .5s linear infinite',rise:'rise 2s ease-out backwards'}
-}}}
-</script>
-<style>
-:root{--bg:#f4f5f8;--card:#fff;--ink:#141226;color-scheme:light}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071b19">
+  <title>VoltVan | Smart Electric Travel</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          },
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              900: '#064e3b'
+            },
+            navy: '#071b19'
+          },
+          boxShadow: {
+            premium: '0 20px 60px rgba(15, 23, 42, 0.08)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    body { font-family: Inter, sans-serif; }
+    .glass {
+      background: rgba(255,255,255,.85);
+      backdrop-filter: blur(18px);
+    }
+    .hero-bg {
+      background:
+        radial-gradient(circle at 80% 20%, rgba(16,185,129,.2), transparent 30%),
+        radial-gradient(circle at 10% 80%, rgba(37,99,235,.12), transparent 30%),
+        #071b19;
+    }
+    .fade-in {
+      animation: fadeIn .45s ease both;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .seat {
+      transition: all .2s ease;
+    }
+    .seat:not(:disabled):hover {
+      transform: translateY(-3px);
+    }
+    .seat.selected {
+      background: #059669;
+      border-color: #059669;
+      color: white;
+    }
+    dialog::backdrop {
+      background: rgba(3, 15, 13, .7);
+      backdrop-filter: blur(5px);
+    }
+    dialog[open] {
+      animation: slideIn .3s ease;
+    }
+    @keyframes slideIn {
+      from { transform: translateX(30px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
 </head>
-<body class="bg-white text-ink font-sans">
-<nav class="sticky top-0 z-20 bg-white/70 backdrop-blur-xl border-b border-black/5">
-  <div class="max-w-5xl mx-auto px-5 py-4 flex flex-wrap items-center gap-6">
-    <b class="text-xl font-extrabold mr-auto">⚡ VoltVan</b>
-    <button id="menuBtn" class="sm:hidden" aria-expanded="false">Menu</button>
-    <div id="menu" class="hidden sm:flex w-full sm:w-auto flex-col sm:flex-row gap-4 text-sm font-semibold">
-      <a href="#trips" class="hover:text-brand">Trips</a>
-      <a href="#mine" class="hover:text-brand">My bookings</a>
-      <a href="#contact" class="hover:text-brand">Contact</a>
+
+<body class="bg-slate-50 text-slate-900">
+
+<!-- NAVIGATION -->
+<nav class="sticky top-0 z-40 border-b border-white/10 bg-[#071b19]/95 text-white backdrop-blur-xl">
+  <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4">
+
+    <a href="#" class="flex items-center gap-2">
+      <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500 text-xl">⚡</div>
+      <div>
+        <div class="text-xl font-extrabold tracking-tight">VoltVan</div>
+        <div class="text-[10px] tracking-[3px] text-emerald-400">ELECTRIC MOBILITY</div>
+      </div>
+    </a>
+
+    <div id="navMenu" class="hidden items-center gap-8 text-sm font-medium md:flex">
+      <a href="#trips" class="text-slate-300 transition hover:text-emerald-400">Explore Trips</a>
+      <a href="#benefits" class="text-slate-300 transition hover:text-emerald-400">Why VoltVan</a>
+      <a href="#bookings" class="text-slate-300 transition hover:text-emerald-400">My Bookings</a>
+      <a href="#contact" class="text-slate-300 transition hover:text-emerald-400">Contact</a>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <button class="hidden rounded-full border border-white/20 px-5 py-2 text-sm font-semibold transition hover:bg-white/10 sm:block">
+        Login
+      </button>
+      <button id="menuBtn" class="rounded-xl border border-white/20 px-3 py-2 md:hidden" aria-label="Toggle navigation">
+        ☰
+      </button>
+    </div>
+  </div>
+
+  <div id="mobileMenu" class="hidden border-t border-white/10 px-5 py-4 md:hidden">
+    <div class="flex flex-col gap-4 text-sm">
+      <a href="#trips">Explore Trips</a>
+      <a href="#benefits">Why VoltVan</a>
+      <a href="#bookings">My Bookings</a>
+      <a href="#contact">Contact</a>
     </div>
   </div>
 </nav>
 
-<header class="relative overflow-hidden bg-[radial-gradient(circle_at_85%_20%,#ffe0c7,transparent_45%),radial-gradient(circle_at_10%_60%,#e5edff,transparent_40%)] text-ink pt-14">
-  <div class="absolute right-[8%] top-10 size-44 rounded-full bg-gradient-to-br from-amber-300 to-orange-500 shadow-[0_0_90px_#fb923c] animate-rise"></div>
-  <div class="relative max-w-5xl mx-auto px-5">
-    <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight">Ride the hills<br><span class="bg-gradient-to-r from-orange-600 to-pink-600 bg-clip-text text-transparent">on pure electric.</span></h1>
-    <form id="search" class="mt-8 grid gap-3 sm:grid-cols-4 bg-white/80 backdrop-blur-xl p-4 rounded-3xl border border-black/5 shadow-2xl shadow-orange-500/20">
-      <label class="text-xs font-semibold">Going to<select id="to" class="mt-1 w-full rounded-xl bg-slate-100 p-3 text-sm"><option>All</option><option>Pokhara</option><option>Chitwan</option><option>Dhulikhel</option></select></label>
-      <label class="text-xs font-semibold">Date<input id="date" type="date" required class="mt-1 w-full rounded-xl bg-slate-100 p-3 text-sm"></label>
-      <label class="text-xs font-semibold">Passengers<input id="pax" type="number" min="1" max="6" value="1" required class="mt-1 w-full rounded-xl bg-slate-100 p-3 text-sm"></label>
-      <button class="rounded-xl bg-gradient-to-r from-orange-600 to-pink-600 text-white font-semibold p-3 hover:-translate-y-1 transition">Search vans</button>
-    </form>
-  </div>
-  <div class="relative h-44 mt-4" aria-hidden="true">
-    <svg class="absolute bottom-8 w-full h-36" viewBox="0 0 1000 200" preserveAspectRatio="none"><path d="M0 200V110L140 50L250 130L420 20L580 140L720 60L860 130L1000 70V200Z" fill="#ffd2b0"/><path d="M0 200V160L180 100L330 170L520 90L700 175L850 120L1000 160V200Z" fill="#ff9d5c"/></svg>
-    <div class="absolute bottom-0 h-9 w-full bg-slate-900"></div>
-    <div class="absolute bottom-4 h-1 w-full animate-road bg-[repeating-linear-gradient(90deg,#ffc633_0_40px,transparent_40px_80px)]"></div>
-    <div class="absolute bottom-4 left-[12%] w-52 animate-drive">
-      <svg viewBox="0 0 230 110"><path d="M8 30Q8 12 28 12H148Q166 12 180 30L198 52L224 63V86Q224 92 216 92H14Q8 92 8 84Z" fill="#f26a0f"/><path d="M22 24H62V52H22ZM70 24H112V52H70ZM120 24H156L180 52H120Z" fill="#cfe9ff"/><g fill="#10192a" stroke="#cfd9e4" stroke-width="5"><circle cx="50" cy="92" r="15"/><circle cx="180" cy="92" r="15"/></g></svg>
+<!-- HERO -->
+<header class="hero-bg relative overflow-hidden text-white">
+
+  <div class="pointer-events-none absolute -right-20 top-20 h-72 w-72 rounded-full bg-emerald-500/10 blur-3xl"></div>
+
+  <div class="relative mx-auto grid max-w-7xl items-center gap-12 px-5 pb-16 pt-16 lg:grid-cols-2 lg:pb-24 lg:pt-24">
+
+    <div class="fade-in">
+      <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-4 py-2 text-xs font-semibold text-emerald-300">
+        <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+        THE FUTURE OF TRAVEL IS ELECTRIC
+      </div>
+
+      <h1 class="max-w-xl text-5xl font-extrabold leading-[1.1] tracking-tight sm:text-6xl">
+        Travel smarter.
+        <span class="text-emerald-400">Travel electric.</span>
+      </h1>
+
+      <p class="mt-6 max-w-lg text-base leading-8 text-slate-300">
+        Discover comfortable electric van journeys across Nepal.
+        Book your seat, track your ride and enjoy a smarter way to travel.
+      </p>
+
+      <div class="mt-8 flex flex-wrap gap-4">
+        <a href="#searchPanel" class="rounded-xl bg-emerald-500 px-7 py-4 text-sm font-bold text-white shadow-lg shadow-emerald-500/20 transition hover:-translate-y-1 hover:bg-emerald-400">
+          Find Your Ride →
+        </a>
+        <a href="#benefits" class="rounded-xl border border-white/20 px-7 py-4 text-sm font-semibold transition hover:bg-white/10">
+          Explore benefits
+        </a>
+      </div>
+
+      <div class="mt-12 flex gap-8 border-t border-white/10 pt-7">
+        <div>
+          <div class="text-2xl font-extrabold">100%</div>
+          <div class="mt-1 text-xs text-slate-400">Electric mobility</div>
+        </div>
+        <div>
+          <div class="text-2xl font-extrabold">24/7</div>
+          <div class="mt-1 text-xs text-slate-400">Online booking</div>
+        </div>
+        <div>
+          <div class="text-2xl font-extrabold">Easy</div>
+          <div class="mt-1 text-xs text-slate-400">Seat selection</div>
+        </div>
+      </div>
     </div>
+
+    <!-- VAN VISUAL -->
+    <div class="relative flex min-h-[300px] items-center justify-center lg:min-h-[420px]">
+      <div class="absolute h-64 w-64 rounded-full border border-emerald-400/10"></div>
+      <div class="absolute h-80 w-80 rounded-full border border-emerald-400/10"></div>
+      <div class="absolute h-96 w-96 rounded-full bg-emerald-400/5 blur-3xl"></div>
+
+      <div class="relative w-full max-w-lg">
+        <div class="absolute -left-2 top-0 rounded-2xl border border-white/10 bg-white/10 p-4 backdrop-blur-xl">
+          <div class="text-xs text-slate-300">Battery status</div>
+          <div class="mt-1 font-bold text-emerald-400">● Electric power</div>
+        </div>
+
+        <div class="py-16 text-center">
+          <div class="text-[140px] leading-none drop-shadow-2xl sm:text-[180px]">🚐</div>
+          <div class="mx-auto mt-3 h-2 w-56 rounded-full bg-emerald-400/30 blur-sm"></div>
+        </div>
+
+        <div class="absolute -bottom-2 right-0 rounded-2xl border border-white/10 bg-white/10 p-4 backdrop-blur-xl">
+          <div class="text-xs text-slate-300">Your next journey</div>
+          <div class="mt-1 font-bold">Kathmandu → Pokhara</div>
+        </div>
+      </div>
+    </div>
+
   </div>
 </header>
 
-<main class="max-w-5xl mx-auto px-5 py-10 space-y-14">
-  <section class="rounded-3xl bg-gradient-to-r from-slate-900 to-indigo-950 text-white p-8 shadow-2xl shadow-indigo-900/30 flex flex-wrap justify-between items-center gap-4">
-    <div><h2 class="text-2xl font-extrabold">Weekend in Pokhara?</h2><p class="text-glow">Lakeside is a 6 hour electric ride away.</p></div>
-    <button id="promo" class="rounded-xl bg-brand px-5 py-3 font-semibold">See Pokhara vans</button>
-  </section>
-  <section id="trips" class="scroll-mt-24">
-    <div class="flex flex-wrap justify-between gap-3 mb-5">
-      <h2 class="text-2xl font-extrabold">Available vans</h2>
-      <select id="sort" aria-label="Sort trips" class="bg-card border border-black/10 rounded-xl px-3 py-2 text-sm"><option value="order">Earliest first</option><option value="fare">Lowest fare</option></select>
-    </div>
-    <div id="list" class="grid gap-6 md:grid-cols-2"></div>
-  </section>
-  <section id="mine" class="scroll-mt-24"><h2 class="text-2xl font-extrabold mb-3">My bookings</h2><ul id="bookings" class="space-y-3"><li>No bookings yet. Pick a van to reserve your seat.</li></ul></section>
-</main>
-<footer id="contact" class="bg-slate-900 text-white text-center p-8"><b>VoltVan</b><p>Kalanki pickup point, Kathmandu<br>hello@example.com</p></footer>
+<!-- SEARCH -->
+<section id="searchPanel" class="relative z-10 mx-auto -mt-8 max-w-7xl px-5">
 
-<dialog id="drawer" aria-label="Booking" class="m-0 ml-auto h-full max-h-full w-full max-w-md overflow-y-auto bg-card text-ink p-6 open:animate-slide backdrop:bg-slate-900/60 backdrop:backdrop-blur-sm">
-  <button id="close" class="float-right size-10 rounded-full bg-bg" aria-label="Close">✕</button>
-  <div id="panel"></div>
+  <form id="searchForm" class="rounded-3xl border border-slate-100 bg-white p-5 shadow-premium md:p-8">
+
+    <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h2 class="text-xl font-extrabold">Where would you like to go?</h2>
+        <p class="mt-1 text-sm text-slate-500">Find your perfect electric ride.</p>
+      </div>
+      <span class="rounded-full bg-emerald-50 px-4 py-2 text-xs font-bold text-emerald-700">⚡ Smart booking</span>
+    </div>
+
+    <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+
+      <label class="text-xs font-bold text-slate-600">
+        FROM
+        <select id="from" class="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm font-semibold outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100">
+          <option>Kathmandu</option>
+          <option>Pokhara</option>
+          <option>Chitwan</option>
+          <option>Dhulikhel</option>
+        </select>
+      </label>
+
+      <label class="text-xs font-bold text-slate-600">
+        TO
+        <select id="to" class="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm font-semibold outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100">
+          <option>Pokhara</option>
+          <option>Chitwan</option>
+          <option>Dhulikhel</option>
+          <option>Kathmandu</option>
+        </select>
+      </label>
+
+      <label class="text-xs font-bold text-slate-600">
+        JOURNEY DATE
+        <input id="date" type="date" required class="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm font-semibold outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100">
+      </label>
+
+      <label class="text-xs font-bold text-slate-600">
+        PASSENGERS
+        <select id="pax" class="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm font-semibold outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100">
+          <option value="1">1 Passenger</option>
+          <option value="2">2 Passengers</option>
+          <option value="3">3 Passengers</option>
+          <option value="4">4 Passengers</option>
+          <option value="5">5 Passengers</option>
+          <option value="6">6 Passengers</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <p class="text-xs text-slate-400">📍 Search available departures for the next 7 days.</p>
+      <button class="rounded-xl bg-emerald-600 px-8 py-4 text-sm font-bold text-white shadow-lg shadow-emerald-600/20 transition hover:-translate-y-1 hover:bg-emerald-700">
+        Search Available Vans →
+      </button>
+    </div>
+
+  </form>
+</section>
+
+<!-- BENEFITS -->
+<section id="benefits" class="mx-auto max-w-7xl px-5 py-20">
+
+  <div class="mb-10 text-center">
+    <span class="text-xs font-bold uppercase tracking-[3px] text-emerald-600">Why choose us</span>
+    <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">A better way to travel</h2>
+    <p class="mt-3 text-sm text-slate-500">Convenience, comfort and smarter mobility.</p>
+  </div>
+
+  <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="rounded-3xl border border-slate-100 bg-white p-7 shadow-sm transition hover:-translate-y-2 hover:shadow-premium">
+      <div class="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-50 text-3xl">⚡</div>
+      <h3 class="font-bold">Electric Mobility</h3>
+      <p class="mt-2 text-sm leading-6 text-slate-500">Enjoy modern electric transportation with a cleaner travel experience.</p>
+    </div>
+
+    <div class="rounded-3xl border border-slate-100 bg-white p-7 shadow-sm transition hover:-translate-y-2 hover:shadow-premium">
+      <div class="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-50 text-3xl">🎫</div>
+      <h3 class="font-bold">Easy Booking</h3>
+      <p class="mt-2 text-sm leading-6 text-slate-500">Select your journey, choose seats and reserve online.</p>
+    </div>
+
+    <div class="rounded-3xl border border-slate-100 bg-white p-7 shadow-sm transition hover:-translate-y-2 hover:shadow-premium">
+      <div class="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-50 text-3xl">📍</div>
+      <h3 class="font-bold">Live Tracking</h3>
+      <p class="mt-2 text-sm leading-6 text-slate-500">Designed for convenient vehicle location visibility.</p>
+    </div>
+
+    <div class="rounded-3xl border border-slate-100 bg-white p-7 shadow-sm transition hover:-translate-y-2 hover:shadow-premium">
+      <div class="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-purple-50 text-3xl">🛡️</div>
+      <h3 class="font-bold">Secure Booking</h3>
+      <p class="mt-2 text-sm leading-6 text-slate-500">A simple booking experience with clear trip information.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TRIPS -->
+<section id="trips" class="bg-white py-20">
+
+  <div class="mx-auto max-w-7xl px-5">
+
+    <div class="mb-9 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-[3px] text-emerald-600">Discover journeys</span>
+        <h2 class="mt-2 text-3xl font-extrabold">Available departures</h2>
+        <p id="resultText" class="mt-2 text-sm text-slate-500">Choose your preferred departure.</p>
+      </div>
+
+      <select id="sort" class="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-semibold outline-none">
+        <option value="order">Earliest departure</option>
+        <option value="fare">Lowest fare</option>
+      </select>
+    </div>
+
+    <div id="tripList" class="grid gap-6 md:grid-cols-2"></div>
+
+    <div id="empty" class="hidden rounded-3xl border border-dashed border-slate-300 py-16 text-center">
+      <div class="text-5xl">🚐</div>
+      <h3 class="mt-4 font-bold">No departures found</h3>
+      <p class="mt-2 text-sm text-slate-500">Try another date or destination.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- BOOKINGS -->
+<section id="bookings" class="mx-auto max-w-7xl px-5 py-20">
+
+  <div class="mb-8">
+    <span class="text-xs font-bold uppercase tracking-[3px] text-emerald-600">Your journeys</span>
+    <h2 class="mt-2 text-3xl font-extrabold">My bookings</h2>
+    <p class="mt-2 text-sm text-slate-500">View bookings created in this demo session.</p>
+  </div>
+
+  <div id="bookingList" class="space-y-4">
+    <div class="rounded-3xl border border-dashed border-slate-300 bg-white p-10 text-center">
+      <div class="text-4xl">🎫</div>
+      <p class="mt-3 font-semibold">No bookings yet</p>
+      <p class="mt-1 text-sm text-slate-500">Your booked tickets will appear here.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact" class="bg-[#071b19] text-white">
+  <div class="mx-auto grid max-w-7xl gap-10 px-5 py-14 md:grid-cols-3">
+
+    <div>
+      <div class="flex items-center gap-2 text-xl font-extrabold">
+        ⚡ VoltVan
+      </div>
+      <p class="mt-4 max-w-sm text-sm leading-7 text-slate-400">
+        Connecting people and destinations through convenient electric mobility.
+      </p>
+    </div>
+
+    <div>
+      <h3 class="font-bold">Quick links</h3>
+      <div class="mt-4 flex flex-col gap-3 text-sm text-slate-400">
+        <a href="#trips" class="hover:text-emerald-400">Explore trips</a>
+        <a href="#benefits" class="hover:text-emerald-400">Our benefits</a>
+        <a href="#bookings" class="hover:text-emerald-400">My bookings</a>
+      </div>
+    </div>
+
+    <div>
+      <h3 class="font-bold">Contact</h3>
+      <p class="mt-4 text-sm leading-7 text-slate-400">
+        Kathmandu, Nepal<br>
+        hello@voltvan.com<br>
+        +977 9800000000
+      </p>
+    </div>
+
+  </div>
+
+  <div class="border-t border-white/10 px-5 py-5 text-center text-xs text-slate-500">
+    © 2026 VoltVan. All rights reserved.
+  </div>
+</footer>
+
+<!-- BOOKING DRAWER -->
+<dialog id="bookingDialog" class="m-0 ml-auto h-full max-h-full w-full max-w-lg overflow-y-auto bg-white p-0 text-slate-900 backdrop:bg-black/70">
+
+  <div class="sticky top-0 z-10 flex items-center justify-between border-b border-slate-100 bg-white px-6 py-5">
+    <div>
+      <h2 class="font-extrabold">Reserve your seat</h2>
+      <p class="text-xs text-slate-400">Complete your booking in a few steps</p>
+    </div>
+    <button id="closeDialog" class="rounded-full bg-slate-100 px-4 py-2 hover:bg-slate-200" aria-label="Close booking">✕</button>
+  </div>
+
+  <div class="p-6">
+    <div id="bookingContent"></div>
+  </div>
+
 </dialog>
 
 <script>
-// Sample data: replace with your own trips
-const trips=[
- {id:1,to:"Pokhara",order:700,time:"7:00 AM",dur:"6 h",fare:1200,batt:96,taken:[2,5,8]},
- {id:2,to:"Chitwan",order:830,time:"8:30 AM",dur:"5 h",fare:900,batt:88,taken:[1,3,4,9]},
- {id:3,to:"Pokhara",order:1300,time:"1:00 PM",dur:"6 h",fare:1100,batt:91,taken:[6]},
- {id:4,to:"Dhulikhel",order:1600,time:"4:00 PM",dur:"1.5 h",fare:300,batt:74,taken:[7,10]}
+const $ = selector => document.querySelector(selector);
+const money = amount => 'Rs. ' + amount.toLocaleString('en-IN');
+
+const trips = [
+  {id:1,from:'Kathmandu',to:'Pokhara',order:420,time:'7:00 AM',duration:'6 hrs',fare:1200,battery:96,taken:[2,5,8]},
+  {id:2,from:'Kathmandu',to:'Chitwan',order:510,time:'8:30 AM',duration:'5 hrs',fare:900,battery:88,taken:[1,3,4,9]},
+  {id:3,from:'Kathmandu',to:'Pokhara',order:780,time:'1:00 PM',duration:'6 hrs',fare:1100,battery:91,taken:[6]},
+  {id:4,from:'Kathmandu',to:'Dhulikhel',order:960,time:'4:00 PM',duration:'1.5 hrs',fare:300,battery:74,taken:[7,10]}
 ];
-const $=s=>document.querySelector(s), rs=n=>"Rs "+n.toLocaleString("en-IN");
-const booked={}; // seats per trip and date, kept until refresh
-const now=new Date();now.setMinutes(now.getMinutes()-now.getTimezoneOffset());
-$("#date").value=$("#date").min=now.toISOString().slice(0,10);
-let query={to:"All",date:$("#date").value,pax:1}, cur, picked=[];
-const taken=t=>[...t.taken,...(booked[t.id+query.date]||[])];
-const btn="w-full rounded-xl bg-brand text-white font-semibold py-3 disabled:opacity-40";
 
-function render(){
-  const key=$("#sort").value;
-  const found=trips.filter(t=>query.to==="All"||t.to===query.to).sort((a,b)=>a[key]-b[key]);
-  $("#list").innerHTML=found.map((t,i)=>{const left=11-taken(t).length;return `
-   <article class="animate-up bg-card rounded-3xl border border-black/5 p-6 shadow-xl shadow-slate-200 hover:-translate-y-2 hover:shadow-2xl hover:shadow-orange-500/20 transition duration-300" style="animation-delay:${i*80}ms">
-    <div class="flex justify-between gap-3"><h3 class="font-extrabold text-lg">Kathmandu to ${t.to}</h3><b>${rs(t.fare)}</b></div>
-    <p class="text-sm my-2">${t.time}, ${t.dur}. ${left} seats left</p>
-    <div class="h-2 rounded bg-bg mb-4" role="img" aria-label="Battery ${t.batt}%"><div class="h-full rounded bg-amber-400" style="width:${t.batt}%"></div></div>
-    <button class="${btn}" data-trip="${t.id}" ${left<query.pax?"disabled":""}>${left<query.pax?"Not enough seats":"Book seats"}</button>
-   </article>`}).join("");
-}
-const steps=n=>`<div class="flex gap-2 my-4" aria-label="Step ${n} of 3">${[1,2,3].map(i=>`<span class="h-2 flex-1 rounded ${i<=n?"bg-brand":"bg-bg"}"></span>`).join("")}</div>`;
-const head=()=>`<h2 class="text-2xl font-extrabold">To ${cur.to}</h2><p class="text-sm">${query.date} at ${cur.time}, from Kalanki</p>`;
+let query = {};
+let currentTrip = null;
+let selectedSeats = [];
+let bookings = [];
+let bookedSeats = {};
 
-function seatStep(){
-  let n=0;
-  const seat=()=>{const s=++n,on=picked.includes(s);return `<button data-seat="${s}" aria-label="Seat ${s}" aria-pressed="${on}" ${taken(cur).includes(s)?"disabled":""} class="h-12 rounded-t-2xl rounded-b-md border-2 border-ink/30 transition hover:scale-110 disabled:opacity-25 disabled:line-through ${on?"bg-brand text-white":"bg-bg"}">${s}</button>`};
-  let map=seat()+'<i></i><i></i><span class="self-center text-center text-xs">Driver</span>';
-  for(let r=0;r<3;r++)map+=seat()+seat()+"<i></i>"+seat();
-  map+=seat();
-  $("#panel").innerHTML=head()+steps(1)+`<div class="mx-auto w-60 grid grid-cols-[1fr_1fr_1rem_1fr] gap-2 border-4 border-ink/20 rounded-t-[70px] rounded-b-3xl p-4 pt-8">${map}</div>
-   <p class="flex justify-between font-semibold my-4"><span>${picked.length} of ${query.pax} seats chosen</span><span>${rs(picked.length*cur.fare)}</span></p>
-   <button id="next" class="${btn}" ${picked.length===query.pax?"":"disabled"}>Continue to details</button>`;
+const seatCount = 11;
+
+function localDate(date) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth()+1).padStart(2,'0');
+  const day = String(date.getDate()).padStart(2,'0');
+  return `${year}-${month}-${day}`;
 }
-function detailStep(){
-  const field="w-full rounded-xl border-2 border-ink/30 bg-transparent p-3";
-  $("#panel").innerHTML=head()+steps(2)+`<form id="details" class="space-y-3">
-   <input id="name" required placeholder="Full name" aria-label="Full name" class="${field}">
-   <input type="tel" required pattern="[0-9+ ]{7,15}" placeholder="Phone number" aria-label="Phone number" class="${field}">
-   <p class="font-semibold">Seats ${picked.join(", ")}, total ${rs(picked.length*cur.fare)}</p>
-   <button class="${btn}">Confirm booking</button><button type="button" id="back" class="w-full py-2">Back to seats</button></form>`;
+
+const today = new Date();
+const maxDate = new Date(today);
+maxDate.setDate(maxDate.getDate()+7);
+
+$('#date').min = localDate(today);
+$('#date').max = localDate(maxDate);
+$('#date').value = localDate(today);
+
+function seatKey(trip) {
+  return `${trip.id}_${query.date}`;
 }
-document.addEventListener("click",e=>{
-  const b=e.target.closest("button");if(!b)return;
-  if(b.id==="menuBtn")b.setAttribute("aria-expanded",!$("#menu").classList.toggle("hidden"));
-  else if(b.dataset.trip){cur=trips.find(t=>t.id==b.dataset.trip);picked=[];seatStep();$("#drawer").showModal()}
-  else if(b.dataset.seat){
-    const s=+b.dataset.seat;
-    if(picked.includes(s))picked=picked.filter(x=>x!==s);
-    else{if(picked.length>=query.pax)picked.shift();picked.push(s)}
-    seatStep();
+
+function unavailableSeats(trip) {
+  return [...trip.taken,...(bookedSeats[seatKey(trip)] || [])];
+}
+
+function renderTrips() {
+  const sort = $('#sort').value;
+
+  const results = trips
+    .filter(t => t.from === query.from && t.to === query.to)
+    .sort((a,b) => sort === 'fare' ? a.fare-b.fare : a.order-b.order);
+
+  $('#resultText').textContent =
+    `${results.length} departures from ${query.from} to ${query.to} on ${query.date}`;
+
+  $('#empty').classList.toggle('hidden',results.length !== 0);
+
+  $('#tripList').innerHTML = results.map(trip => {
+    const available = seatCount-unavailableSeats(trip).length;
+    const canBook = available >= query.pax;
+
+    return `
+      <article class="fade-in overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-premium">
+
+        <div class="flex items-center justify-between bg-slate-50 px-6 py-4">
+          <span class="text-xs font-bold text-emerald-700">⚡ ELECTRIC VAN</span>
+          <span class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700">
+            ${available} seats left
+          </span>
+        </div>
+
+        <div class="p-6">
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <div class="text-xs text-slate-400">ROUTE</div>
+              <h3 class="mt-2 text-lg font-extrabold">${trip.from} → ${trip.to}</h3>
+            </div>
+            <div class="text-right">
+              <div class="text-xs text-slate-400">PER SEAT</div>
+              <div class="mt-1 text-2xl font-extrabold text-emerald-600">${money(trip.fare)}</div>
+            </div>
+          </div>
+
+          <div class="my-6 grid grid-cols-2 gap-4 rounded-2xl bg-slate-50 p-4">
+            <div>
+              <div class="text-xs text-slate-400">Departure</div>
+              <div class="mt-1 font-bold">${trip.time}</div>
+            </div>
+            <div>
+              <div class="text-xs text-slate-400">Duration</div>
+              <div class="mt-1 font-bold">${trip.duration}</div>
+            </div>
+          </div>
+
+          <div class="mb-5">
+            <div class="mb-2 flex justify-between text-xs font-semibold">
+              <span class="text-slate-500">Vehicle battery</span>
+              <span class="text-emerald-600">${trip.battery}%</span>
+            </div>
+            <div class="h-2 overflow-hidden rounded-full bg-slate-100">
+              <div class="h-full rounded-full bg-emerald-500" style="width:${trip.battery}%"></div>
+            </div>
+          </div>
+
+          <button data-trip="${trip.id}" ${canBook?'':'disabled'}
+            class="w-full rounded-xl bg-emerald-600 py-4 text-sm font-bold text-white transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:bg-slate-300">
+            ${canBook?'Select your seats →':'Not enough seats'}
+          </button>
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+function steps(active) {
+  const names = ['Seats','Details','Confirm'];
+
+  return `
+    <div class="mb-8 flex items-center">
+      ${names.map((name,i) => `
+        <div class="flex flex-1 items-center ${i<2?'':'flex-none'}">
+          <div class="flex items-center gap-2">
+            <span class="flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold ${i+1<=active?'bg-emerald-600 text-white':'bg-slate-100 text-slate-400'}">${i+1}</span>
+            <span class="hidden text-xs font-bold sm:block ${i+1<=active?'text-emerald-700':'text-slate-400'}">${name}</span>
+          </div>
+          ${i<2?'<div class="mx-3 h-px flex-1 bg-slate-200"></div>':''}
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function tripSummary() {
+  return `
+    <div class="mb-6 rounded-2xl bg-emerald-50 p-4">
+      <div class="text-xs font-semibold text-emerald-700">YOUR JOURNEY</div>
+      <div class="mt-2 font-extrabold">${currentTrip.from} → ${currentTrip.to}</div>
+      <div class="mt-1 text-xs text-slate-500">${query.date} · ${currentTrip.time}</div>
+    </div>
+  `;
+}
+
+function renderSeats() {
+  const unavailable = unavailableSeats(currentTrip);
+
+  let seats = '';
+
+  for(let i=1;i<=seatCount;i++) {
+    const taken = unavailable.includes(i);
+    const selected = selectedSeats.includes(i);
+
+    seats += `
+      <button type="button" data-seat="${i}"
+        aria-label="Seat ${i}${taken?' unavailable':selected?' selected':''}"
+        aria-pressed="${selected}"
+        ${taken?'disabled':''}
+        class="seat h-12 rounded-xl border text-sm font-bold ${
+          taken?'border-slate-200 bg-slate-200 text-slate-400 cursor-not-allowed':
+          selected?'selected border-emerald-600':
+          'border-slate-200 bg-white hover:border-emerald-500'
+        }">
+        ${i}
+      </button>
+    `;
   }
-  else if(b.id==="next")detailStep();
-  else if(b.id==="back")seatStep();
-  else if(b.id==="close")$("#drawer").close();
-  else if(b.id==="promo"){$("#to").value="Pokhara";$("#search").requestSubmit()}
+
+  $('#bookingContent').innerHTML = `
+    ${steps(1)}
+    ${tripSummary()}
+
+    <div class="mb-4 flex items-center justify-between">
+      <h3 class="font-extrabold">Choose your seats</h3>
+      <span class="text-xs text-slate-400">Driver at front ↑</span>
+    </div>
+
+    <div class="mx-auto max-w-xs rounded-t-[55px] rounded-b-3xl border-4 border-slate-200 bg-slate-50 p-5 pt-10">
+      <div class="mb-5 flex items-center justify-between text-xs font-bold text-slate-400">
+        <span>FRONT</span><span>DRIVER 🚗</span>
+      </div>
+      <div class="grid grid-cols-4 gap-3">
+        ${seats}
+      </div>
+    </div>
+
+    <div class="mt-5 flex flex-wrap justify-center gap-4 text-xs text-slate-500">
+      <span> <span class="inline-block h-3 w-3 rounded bg-white border border-slate-300"></span> Available</span>
+      <span> <span class="inline-block h-3 w-3 rounded bg-emerald-600"></span> Selected</span>
+      <span> <span class="inline-block h-3 w-3 rounded bg-slate-300"></span> Booked</span>
+    </div>
+
+    <div class="mt-7 rounded-2xl bg-slate-50 p-4">
+      <div class="flex justify-between text-sm">
+        <span class="text-slate-500">Selected seats</span>
+        <strong>${selectedSeats.join(', ') || 'None'}</strong>
+      </div>
+      <div class="mt-3 flex justify-between border-t border-slate-200 pt-3">
+        <span class="font-bold">Total fare</span>
+        <strong class="text-xl text-emerald-600">${money(selectedSeats.length*currentTrip.fare)}</strong>
+      </div>
+    </div>
+
+    <button id="continueBtn" ${selectedSeats.length!==query.pax?'disabled':''}
+      class="mt-5 w-full rounded-xl bg-emerald-600 py-4 font-bold text-white hover:bg-emerald-700 disabled:cursor-not-allowed disabled:bg-slate-300">
+      Continue to passenger details →
+    </button>
+  `;
+}
+
+function renderDetails() {
+  $('#bookingContent').innerHTML = `
+    ${steps(2)}
+    ${tripSummary()}
+
+    <h3 class="mb-5 font-extrabold">Passenger information</h3>
+
+    <form id="detailsForm" class="space-y-4">
+
+      <label class="block text-xs font-bold text-slate-600">
+        FULL NAME
+        <input id="passengerName" required maxlength="100" placeholder="Enter your full name"
+          class="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm outline-none focus:border-emerald-500">
+      </label>
+
+      <label class="block text-xs font-bold text-slate-600">
+        MOBILE NUMBER
+        <input id="phone" type="tel" required pattern="[0-9+ ]{7,15}" placeholder="+977 98XXXXXXXX"
+          class="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm outline-none focus:border-emerald-500">
+      </label>
+
+      <div class="rounded-2xl bg-slate-50 p-4 text-sm">
+        <div class="flex justify-between">
+          <span class="text-slate-500">Seats</span>
+          <strong>${selectedSeats.join(', ')}</strong>
+        </div>
+        <div class="mt-3 flex justify-between">
+          <span class="text-slate-500">Passengers</span>
+          <strong>${selectedSeats.length}</strong>
+        </div>
+        <div class="mt-3 flex justify-between border-t border-slate-200 pt-3">
+          <strong>Total amount</strong>
+          <strong class="text-lg text-emerald-600">${money(selectedSeats.length*currentTrip.fare)}</strong>
+        </div>
+      </div>
+
+      <button class="w-full rounded-xl bg-emerald-600 py-4 font-bold text-white hover:bg-emerald-700">
+        Confirm booking →
+      </button>
+
+      <button type="button" id="backBtn" class="w-full py-3 text-sm font-semibold text-slate-500">
+        ← Back to seat selection
+      </button>
+    </form>
+  `;
+}
+
+function renderConfirmation(booking) {
+  $('#bookingContent').innerHTML = `
+    ${steps(3)}
+
+    <div class="py-8 text-center">
+      <div class="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-emerald-100 text-4xl text-emerald-600">✓</div>
+
+      <h2 class="mt-5 text-2xl font-extrabold">Booking successful!</h2>
+      <p class="mt-2 text-sm text-slate-500">Your demo booking has been created.</p>
+
+      <div class="mt-8 rounded-3xl border border-dashed border-emerald-300 bg-emerald-50 p-6 text-left">
+        <div class="flex items-center justify-between">
+          <span class="font-extrabold text-emerald-800">⚡ VoltVan</span>
+          <span class="rounded-full bg-emerald-200 px-3 py-1 text-xs font-bold text-emerald-800">DEMO CONFIRMED</span>
+        </div>
+
+        <div class="my-6 border-t border-dashed border-emerald-300"></div>
+
+        <div class="text-xs text-slate-500">PASSENGER</div>
+        <div class="mt-1 font-bold">${booking.name}</div>
+
+        <div class="mt-5 text-xs text-slate-500">ROUTE</div>
+        <div class="mt-1 text-lg font-extrabold">${currentTrip.from} → ${currentTrip.to}</div>
+
+        <div class="mt-5 grid grid-cols-2 gap-4">
+          <div>
+            <div class="text-xs text-slate-500">DATE</div>
+            <div class="mt-1 font-bold">${query.date}</div>
+          </div>
+          <div>
+            <div class="text-xs text-slate-500">DEPARTURE</div>
+            <div class="mt-1 font-bold">${currentTrip.time}</div>
+          </div>
+          <div>
+            <div class="text-xs text-slate-500">SEATS</div>
+            <div class="mt-1 font-bold">${booking.seats.join(', ')}</div>
+          </div>
+          <div>
+            <div class="text-xs text-slate-500">TOTAL</div>
+            <div class="mt-1 font-extrabold text-emerald-700">${money(booking.total)}</div>
+          </div>
+        </div>
+
+        <div class="my-6 border-t border-dashed border-emerald-300"></div>
+        <div class="text-xs text-slate-500">BOOKING REFERENCE</div>
+        <div class="mt-1 font-extrabold">${booking.id}</div>
+      </div>
+
+      <button id="finishBtn" class="mt-6 w-full rounded-xl bg-emerald-600 py-4 font-bold text-white hover:bg-emerald-700">
+        Done
+      </button>
+    </div>
+  `;
+}
+
+function renderBookings() {
+  if(!bookings.length) return;
+
+  $('#bookingList').innerHTML = bookings.map(booking => `
+    <div class="fade-in rounded-3xl border border-slate-100 bg-white p-5 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold text-emerald-600">${booking.id}</span>
+          <h3 class="mt-2 text-lg font-extrabold">${booking.from} → ${booking.to}</h3>
+          <p class="mt-1 text-sm text-slate-500">${booking.date} · ${booking.time}</p>
+          <p class="mt-2 text-xs text-slate-500">Seats: ${booking.seats.join(', ')}</p>
+        </div>
+        <div class="text-right">
+          <div class="text-xl font-extrabold text-emerald-600">${money(booking.total)}</div>
+          <span class="mt-2 inline-block rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-700">Demo booking</span>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// MOBILE NAVIGATION
+$('#menuBtn').addEventListener('click',() => {
+  $('#mobileMenu').classList.toggle('hidden');
 });
-document.addEventListener("submit",e=>{
+
+$('#mobileMenu').querySelectorAll('a').forEach(link => {
+  link.addEventListener('click',() => $('#mobileMenu').classList.add('hidden'));
+});
+
+// SEARCH
+$('#searchForm').addEventListener('submit',e => {
   e.preventDefault();
-  if(e.target.id==="search"){
-    query={to:$("#to").value,date:$("#date").value,pax:+$("#pax").value};
-    render();$("#trips").scrollIntoView();return;
+
+  const date = $('#date').value;
+
+  if(date < localDate(today) || date > localDate(maxDate)) {
+    alert('Please select a date within the next 7 days.');
+    return;
   }
-  const name=$("#name").value, info=`Kathmandu to ${cur.to}, ${query.date}, ${cur.time}. Seats ${picked.join(", ")}. ${rs(picked.length*cur.fare)}`;
-  (booked[cur.id+query.date]??=[]).push(...picked);
-  if(!$("#bookings [data-b]"))$("#bookings").innerHTML="";
-  const li=document.createElement("li");li.dataset.b="";li.className="animate-up bg-card rounded-2xl p-4 border-l-8 border-brand";li.textContent=`${name}: ${info}`;
-  $("#bookings").prepend(li);
-  $("#panel").innerHTML=steps(3)+`<div class="animate-up text-center border-4 border-dashed border-ink/30 rounded-3xl p-6"><h2 class="text-2xl font-extrabold mb-3">Booking confirmed</h2><p id="ticket"></p></div>`;
-  $("#ticket").textContent=info;
-  render();
+
+  if($('#from').value === $('#to').value) {
+    alert('Departure and destination cannot be the same.');
+    return;
+  }
+
+  query = {
+    from: $('#from').value,
+    to: $('#to').value,
+    date,
+    pax: Number($('#pax').value)
+  };
+
+  renderTrips();
+  $('#trips').scrollIntoView({behavior:'smooth'});
 });
-$("#sort").onchange=render;
-render();
+
+$('#sort').addEventListener('change',renderTrips);
+
+// BOOKING INTERACTIONS
+document.addEventListener('click',e => {
+  const tripButton = e.target.closest('[data-trip]');
+  const seatButton = e.target.closest('[data-seat]');
+
+  if(tripButton) {
+    currentTrip = trips.find(t => t.id === Number(tripButton.dataset.trip));
+    selectedSeats = [];
+
+    renderSeats();
+    $('#bookingDialog').showModal();
+  }
+
+  if(seatButton && !seatButton.disabled) {
+    const seat = Number(seatButton.dataset.seat);
+
+    if(selectedSeats.includes(seat)) {
+      selectedSeats = selectedSeats.filter(s => s !== seat);
+    } else if(selectedSeats.length < query.pax) {
+      selectedSeats.push(seat);
+    }
+
+    renderSeats();
+  }
+
+  if(e.target.closest('#continueBtn')) {
+    renderDetails();
+  }
+
+  if(e.target.closest('#backBtn')) {
+    renderSeats();
+  }
+
+  if(e.target.closest('#finishBtn')) {
+    $('#bookingDialog').close();
+    $('#bookings').scrollIntoView({behavior:'smooth'});
+  }
+});
+
+// CONFIRM BOOKING
+$('#bookingContent').addEventListener('submit',e => {
+  if(e.target.id !== 'detailsForm') return;
+
+  e.preventDefault();
+
+  const name = $('#passengerName').value.trim();
+  const phone = $('#phone').value.trim();
+
+  if(!name || !phone) return;
+
+  const booking = {
+    id: 'VV' + Date.now().toString().slice(-8),
+    name,
+    phone,
+    from: currentTrip.from,
+    to: currentTrip.to,
+    date: query.date,
+    time: currentTrip.time,
+    seats: [...selectedSeats],
+    total: selectedSeats.length*currentTrip.fare
+  };
+
+  // Demo-only client-side reservation.
+  bookedSeats[seatKey(currentTrip)] = [
+    ...(bookedSeats[seatKey(currentTrip)] || []),
+    ...selectedSeats
+  ];
+
+  bookings.unshift(booking);
+
+  renderConfirmation(booking);
+  renderBookings();
+  renderTrips();
+});
+
+$('#closeDialog').addEventListener('click',() => {
+  $('#bookingDialog').close();
+});
+
+$('#bookingDialog').addEventListener('click',e => {
+  if(e.target === $('#bookingDialog')) {
+    $('#bookingDialog').close();
+  }
+});
+
+// INITIAL RENDER
+query = {
+  from: 'Kathmandu',
+  to: 'Pokhara',
+  date: $('#date').value,
+  pax: 1
+};
+
+renderTrips();
 </script>
+
 </body>
 </html>
