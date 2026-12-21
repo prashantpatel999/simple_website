@@ -1,712 +1,160 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#080d1b" />
-  <meta name="description" content="Quick Price — discover useful stories, explore ideas and chat with a demo AI story assistant." />
-  <title>Quick Price — Stories, Smarter</title>
-
-  <!-- Tailwind CDN is suitable for this no-build demo. For a larger production site, compile Tailwind locally. -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-            nepali: ['Noto Sans Devanagari', 'Inter', 'sans-serif']
-          },
-          colors: {
-            ink: '#080d1b',
-            panel: '#10182b',
-            accent: '#8b7cff',
-            aqua: '#54e6d2'
-          },
-          boxShadow: {
-            glow: '0 0 60px rgba(139,124,255,.18)',
-            card: '0 24px 70px rgba(0,0,0,.28)'
-          }
-        }
-      }
-    };
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
-  <style>
-    :root { color-scheme: dark; }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: #080d1b;
-      color: #edf1ff;
-      overflow-x: hidden;
-    }
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: -2;
-      pointer-events: none;
-      background:
-        radial-gradient(ellipse at 12% 5%, rgba(96,75,220,.20), transparent 34%),
-        radial-gradient(ellipse at 90% 25%, rgba(42,191,180,.12), transparent 30%),
-        radial-gradient(ellipse at 50% 90%, rgba(90,80,180,.12), transparent 36%),
-        #080d1b;
-    }
-    .glass {
-      background: rgba(17, 25, 45, .66);
-      border: 1px solid rgba(255,255,255,.10);
-      box-shadow: 0 18px 55px rgba(0,0,0,.20);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-    }
-    .glass-soft {
-      background: rgba(255,255,255,.045);
-      border: 1px solid rgba(255,255,255,.075);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-    }
-    .gradient-text {
-      background: linear-gradient(100deg, #fff 4%, #b7aaff 48%, #64e9d8 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-    .ambient-orb {
-      position: absolute;
-      border-radius: 9999px;
-      filter: blur(2px);
-      pointer-events: none;
-      animation: float 11s ease-in-out infinite;
-    }
-    .orb-one { width: 230px; height: 230px; background: rgba(112,91,255,.15); top: 5%; left: -90px; }
-    .orb-two { width: 190px; height: 190px; background: rgba(58,224,202,.10); right: -70px; top: 32%; animation-delay: -4s; }
-    @keyframes float { 0%,100% { transform: translate3d(0,0,0); } 50% { transform: translate3d(18px,-22px,0); } }
-    .story-card {
-      transform-style: preserve-3d;
-      will-change: transform;
-      transition: border-color .25s ease, box-shadow .25s ease;
-    }
-    .story-card:hover {
-      border-color: rgba(164,151,255,.42);
-      box-shadow: 0 26px 70px rgba(0,0,0,.38), 0 0 0 1px rgba(139,124,255,.08);
-    }
-    .story-card .card-image { transition: transform .65s cubic-bezier(.2,.7,.2,1); }
-    .story-card:hover .card-image { transform: scale(1.055); }
-    .story-track { scrollbar-width: none; scroll-snap-type: x mandatory; }
-    .story-track::-webkit-scrollbar { display: none; }
-    .story-card { scroll-snap-align: start; }
-    .progress-fill { transition: width .25s ease; }
-    .chat-scroll { scrollbar-width: thin; scrollbar-color: rgba(160,150,255,.35) transparent; }
-    .chat-bubble { animation: bubbleIn .28s ease both; }
-    @keyframes bubbleIn { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
-    .typing-dot { animation: typing 1s infinite ease-in-out; }
-    .typing-dot:nth-child(2) { animation-delay: .15s; }
-    .typing-dot:nth-child(3) { animation-delay: .3s; }
-    @keyframes typing { 0%,60%,100% { transform: translateY(0); opacity: .45; } 30% { transform: translateY(-4px); opacity: 1; } }
-    .focus-ring:focus-visible { outline: 2px solid #8b7cff; outline-offset: 3px; }
-    .modal-backdrop { background: rgba(2,5,13,.76); backdrop-filter: blur(10px); }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VoltVan – Electric van booking</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+const v=n=>`var(--${n})`;
+tailwind.config={theme:{extend:{
+ fontFamily:{sans:['Sora','system-ui','sans-serif']},
+ colors:{bg:v('bg'),card:v('card'),ink:v('ink'),plum:'#32143d',brand:'#c2500a',glow:'#ffb057'},
+ keyframes:{slide:{from:{transform:'translateX(100%)'}},up:{from:{opacity:0,transform:'translateY(24px)'}},drive:{from:{transform:'translateX(-150%)'}},road:{to:{backgroundPositionX:'-80px'}},rise:{from:{transform:'translateY(200px)'}}},
+ animation:{slide:'slide .4s ease-out',up:'up .5s ease-out backwards',drive:'drive 1.6s ease-out backwards',road:'road .5s linear infinite',rise:'rise 2s ease-out backwards'}
+}}}
+</script>
+<style>
+:root{--bg:#f4f5f8;--card:#fff;--ink:#141226;color-scheme:light}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
-
-<body class="font-sans antialiased">
-  <div class="relative isolate min-h-screen overflow-hidden">
-    <div class="ambient-orb orb-one"></div>
-    <div class="ambient-orb orb-two"></div>
-
-    <!-- Navigation -->
-    <header class="relative z-20 mx-auto max-w-7xl px-4 pt-4 sm:px-6 lg:px-8">
-      <nav class="glass flex items-center justify-between rounded-2xl px-4 py-3 sm:px-6" aria-label="Main navigation">
-        <a href="#" class="focus-ring flex items-center gap-2.5 rounded-lg" aria-label="Quick Price home">
-          <span class="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-violet-500 to-cyan-400 text-sm font-black text-white shadow-glow">Q</span>
-          <span class="text-lg font-extrabold tracking-tight">quick<span class="text-violet-300">price</span><span class="ml-1 text-[10px] font-semibold uppercase tracking-[.22em] text-slate-500">stories</span></span>
-        </a>
-
-        <div class="hidden items-center gap-7 text-sm text-slate-300 md:flex">
-          <a class="focus-ring rounded hover:text-white" href="#stories">Discover</a>
-          <a class="focus-ring rounded hover:text-white" href="#about">About</a>
-          <button class="focus-ring rounded hover:text-white" data-open-ai>AI Assistant</button>
-        </div>
-
-        <button data-open-ai class="focus-ring inline-flex items-center gap-2 rounded-xl bg-white px-3.5 py-2 text-xs font-bold text-slate-950 transition hover:-translate-y-0.5 hover:bg-violet-100 sm:px-4 sm:text-sm">
-          <span aria-hidden="true">✦</span> Ask AI
-        </button>
-      </nav>
-    </header>
-
-    <main class="relative z-10">
-      <!-- Hero -->
-      <section class="mx-auto grid max-w-7xl items-center gap-10 px-4 pb-14 pt-16 sm:px-6 sm:pt-20 lg:grid-cols-[1.08fr_.92fr] lg:px-8 lg:pb-20">
-        <div class="hero-copy">
-          <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-violet-300/20 bg-violet-300/[.08] px-3.5 py-2 text-xs font-semibold text-violet-200">
-            <span class="relative flex h-2 w-2"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-300 opacity-60"></span><span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-300"></span></span>
-            A smarter way to explore stories
-          </div>
-
-          <h1 class="max-w-3xl text-4xl font-extrabold leading-[1.12] tracking-[-.045em] sm:text-5xl lg:text-6xl">
-            Stories that spark
-            <span class="gradient-text">curiosity.</span>
-            <span class="block text-slate-400">Ideas that move you forward.</span>
-          </h1>
-
-          <p class="mt-6 max-w-xl text-base leading-7 text-slate-400 sm:text-lg">
-            Discover useful reads, explore everyday questions and try our interactive AI story assistant — all in one place.
-          </p>
-
-          <div class="mt-8 flex flex-wrap items-center gap-3">
-            <a href="#stories" class="focus-ring inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-violet-500 to-indigo-500 px-5 py-3 text-sm font-bold text-white shadow-glow transition hover:-translate-y-1 hover:brightness-110">
-              Explore stories <span aria-hidden="true">↘</span>
-            </a>
-            <button data-open-ai class="focus-ring inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[.05] px-5 py-3 text-sm font-semibold text-slate-200 transition hover:border-violet-300/40 hover:bg-white/10">
-              <span class="text-cyan-300">✦</span> Chat with demo AI
-            </button>
-          </div>
-
-          <div class="mt-10 flex flex-wrap items-center gap-x-7 gap-y-3 border-t border-white/10 pt-6 text-xs text-slate-500">
-            <span><strong class="mr-1 text-slate-200">5</strong> curated stories</span>
-            <span><strong class="mr-1 text-slate-200">2</strong> demo AI actions</span>
-            <span class="inline-flex items-center gap-1.5"><span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span> No sign-up needed</span>
-          </div>
-        </div>
-
-        <!-- Floating editorial feature -->
-        <div class="hero-visual relative mx-auto w-full max-w-lg">
-          <div class="absolute -inset-5 rounded-[2rem] bg-gradient-to-br from-violet-500/20 via-transparent to-cyan-400/10 blur-2xl"></div>
-          <div class="glass relative overflow-hidden rounded-[1.7rem] p-3 shadow-card">
-            <div class="relative overflow-hidden rounded-[1.2rem]">
-              <img
-                src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1100&q=85"
-                alt="Person exploring ideas on a laptop"
-                class="h-[280px] w-full object-cover sm:h-[340px]"
-                fetchpriority="high"
-              />
-              <div class="absolute inset-0 bg-gradient-to-t from-[#080d1b] via-[#080d1b]/10 to-transparent"></div>
-              <div class="absolute left-5 top-5 rounded-full border border-white/20 bg-black/30 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[.2em] text-white backdrop-blur-md">Editor's pick</div>
-              <div class="absolute bottom-5 left-5 right-5">
-                <p class="mb-2 text-xs font-semibold uppercase tracking-[.2em] text-cyan-200">Curiosity starts here</p>
-                <h2 class="max-w-sm text-2xl font-bold leading-tight text-white">A little knowledge can change your day.</h2>
-              </div>
-            </div>
-            <div class="flex items-center justify-between px-2 pb-1 pt-4">
-              <div class="flex -space-x-2">
-                <span class="grid h-8 w-8 place-items-center rounded-full border-2 border-[#11192d] bg-violet-400 text-[10px] font-bold text-slate-950">Q</span>
-                <span class="grid h-8 w-8 place-items-center rounded-full border-2 border-[#11192d] bg-cyan-300 text-[10px] font-bold text-slate-950">AI</span>
-                <span class="grid h-8 w-8 place-items-center rounded-full border-2 border-[#11192d] bg-amber-300 text-[10px] font-bold text-slate-950">+</span>
-              </div>
-              <span class="text-xs text-slate-400">Read • Learn • Explore</span>
-            </div>
-          </div>
-          <div class="glass absolute -bottom-5 -left-3 hidden items-center gap-3 rounded-2xl px-4 py-3 sm:flex">
-            <span class="grid h-9 w-9 place-items-center rounded-xl bg-emerald-300/15 text-lg text-emerald-300">✦</span>
-            <div><p class="text-xs font-bold text-white">AI story helper</p><p class="mt-0.5 text-[10px] text-slate-400">Ready for your questions</p></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Stories -->
-      <section id="stories" class="mx-auto max-w-7xl scroll-mt-8 px-4 pb-20 sm:px-6 lg:px-8">
-        <div class="mb-7 flex flex-wrap items-end justify-between gap-4">
-          <div class="section-heading">
-            <p class="mb-2 text-xs font-bold uppercase tracking-[.22em] text-cyan-300">Handpicked for you</p>
-            <h2 class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Explore stories<span class="text-violet-300">.</span></h2>
-            <p class="mt-2 text-sm text-slate-400">A quick scroll through ideas worth your time.</p>
-          </div>
-          <div class="flex items-center gap-2">
-            <button id="prevBtn" class="focus-ring grid h-10 w-10 place-items-center rounded-xl border border-white/10 bg-white/[.04] text-lg text-slate-300 transition hover:border-violet-300/40 hover:bg-violet-400/10 hover:text-white" aria-label="Scroll stories left">←</button>
-            <button id="nextBtn" class="focus-ring grid h-10 w-10 place-items-center rounded-xl border border-white/10 bg-white/[.04] text-lg text-slate-300 transition hover:border-violet-300/40 hover:bg-violet-400/10 hover:text-white" aria-label="Scroll stories right">→</button>
-          </div>
-        </div>
-
-        <div id="storyTrack" class="story-track -mx-4 flex gap-5 overflow-x-auto px-4 pb-6 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8" aria-label="Story cards">
-          <!-- Cards are rendered from the story data below. -->
-        </div>
-
-        <div class="flex items-center justify-between gap-4">
-          <p class="text-xs text-slate-500">Swipe or use the arrows to browse</p>
-          <div class="h-1.5 w-32 overflow-hidden rounded-full bg-white/10">
-            <div id="trackProgress" class="progress-fill h-full w-0 rounded-full bg-gradient-to-r from-violet-400 to-cyan-300"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- AI feature banner -->
-      <section id="about" class="mx-auto max-w-7xl scroll-mt-8 px-4 pb-24 sm:px-6 lg:px-8">
-        <div class="ai-banner glass relative overflow-hidden rounded-[2rem] p-7 sm:p-10 lg:p-12">
-          <div class="absolute -right-16 -top-24 h-64 w-64 rounded-full bg-violet-500/15 blur-3xl"></div>
-          <div class="absolute -bottom-24 right-1/3 h-56 w-56 rounded-full bg-cyan-400/10 blur-3xl"></div>
-          <div class="relative grid items-center gap-8 lg:grid-cols-[1fr_auto]">
-            <div class="max-w-2xl">
-              <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-cyan-300/20 bg-cyan-300/[.07] px-3 py-1.5 text-xs font-semibold text-cyan-200"><span>✦</span> Meet your reading companion</div>
-              <h2 class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Curious about a story?<br /><span class="gradient-text">Ask away.</span></h2>
-              <p class="mt-4 max-w-xl text-sm leading-7 text-slate-400 sm:text-base">Try a demo summary, ask a question or explore a topic. The assistant on this page uses sample responses in your browser — it does not connect to a live AI service.</p>
-            </div>
-            <button data-open-ai class="focus-ring inline-flex items-center justify-center gap-3 rounded-2xl bg-white px-6 py-4 text-sm font-extrabold text-slate-950 shadow-xl transition hover:-translate-y-1 hover:bg-cyan-50">
-              <span class="grid h-8 w-8 place-items-center rounded-xl bg-violet-100 text-lg text-violet-700">✦</span>
-              Try the AI assistant <span aria-hidden="true">↗</span>
-            </button>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="relative z-10 border-t border-white/[.07]">
-      <div class="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-7 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
-        <p><span class="font-bold text-slate-300">quick<span class="text-violet-300">price</span></span> · Stories, smarter.</p>
-        <p>Demo experience · AI responses are simulated locally.</p>
-      </div>
-    </footer>
-  </div>
-
-  <!-- AI Chat Drawer -->
-  <div id="aiPanel" class="pointer-events-none fixed inset-0 z-50 opacity-0 transition-opacity duration-300" aria-hidden="true">
-    <button id="chatBackdrop" class="modal-backdrop absolute inset-0 cursor-default opacity-0 transition-opacity duration-300" aria-label="Close AI assistant"></button>
-
-    <section id="chatWindow" role="dialog" aria-modal="true" aria-labelledby="chatTitle" class="glass absolute bottom-0 right-0 flex h-[min(720px,92vh)] w-full max-w-[440px] translate-y-8 flex-col overflow-hidden rounded-t-[1.7rem] border-white/15 opacity-0 shadow-2xl transition-all duration-300 sm:bottom-5 sm:right-5 sm:h-[min(700px,88vh)] sm:rounded-[1.7rem]">
-      <header class="flex items-center justify-between border-b border-white/10 bg-white/[.035] px-4 py-4">
-        <div class="flex items-center gap-3">
-          <div class="relative grid h-10 w-10 place-items-center rounded-2xl bg-gradient-to-br from-violet-500 to-cyan-400 text-lg font-black text-white shadow-glow">✦</div>
-          <div>
-            <h2 id="chatTitle" class="text-sm font-extrabold text-white">Quick AI Assistant</h2>
-            <p class="mt-0.5 flex items-center gap-1.5 text-[10px] text-slate-400"><span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span> Demo mode · Browser-based</p>
-          </div>
-        </div>
-        <button id="closeChat" class="focus-ring grid h-9 w-9 place-items-center rounded-xl text-xl text-slate-400 transition hover:bg-white/10 hover:text-white" aria-label="Close assistant">×</button>
-      </header>
-
-      <div class="border-b border-white/[.07] px-4 py-3">
-        <p class="mb-2 text-[10px] font-bold uppercase tracking-[.16em] text-slate-500">Try asking</p>
-        <div class="flex flex-wrap gap-2">
-          <button class="suggestion rounded-full border border-violet-300/20 bg-violet-300/[.07] px-3 py-1.5 text-[11px] font-medium text-violet-200 hover:bg-violet-300/15" data-prompt="Summarize the first story">Summarize a story</button>
-          <button class="suggestion rounded-full border border-white/10 bg-white/[.04] px-3 py-1.5 text-[11px] font-medium text-slate-300 hover:bg-white/10" data-prompt="What can I learn from these stories?">What can I learn?</button>
-        </div>
-      </div>
-
-      <div id="chatMessages" class="chat-scroll flex-1 space-y-4 overflow-y-auto px-4 py-5" aria-live="polite">
-        <div class="chat-bubble flex items-start gap-2.5">
-          <span class="grid h-7 w-7 flex-none place-items-center rounded-lg bg-violet-400/15 text-xs text-violet-200">✦</span>
-          <div class="max-w-[85%] rounded-2xl rounded-tl-sm border border-white/[.08] bg-white/[.055] px-3.5 py-3 text-xs leading-6 text-slate-300">
-            Hi! I'm the Quick Price demo assistant. I can show sample summaries and answer a few questions about the stories on this page. What would you like to explore?
-          </div>
-        </div>
-      </div>
-
-      <form id="chatForm" class="border-t border-white/10 bg-[#0b1222]/80 p-3">
-        <label for="chatInput" class="sr-only">Ask the demo assistant</label>
-        <div class="flex items-end gap-2 rounded-2xl border border-white/10 bg-white/[.045] p-2 focus-within:border-violet-300/40">
-          <textarea id="chatInput" rows="1" maxlength="500" placeholder="Ask about a story..." class="max-h-24 min-h-[42px] flex-1 resize-none bg-transparent px-2 py-2 text-xs leading-5 text-white outline-none placeholder:text-slate-500"></textarea>
-          <button type="submit" class="focus-ring grid h-10 w-10 flex-none place-items-center rounded-xl bg-gradient-to-br from-violet-500 to-indigo-500 text-lg text-white shadow-lg transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40" aria-label="Send message">↑</button>
-        </div>
-        <p class="mt-2 text-center text-[9px] text-slate-600">Demo only — responses are predefined, not generated by a real AI model.</p>
-      </form>
-    </section>
-  </div>
-
-  <!-- Story detail modal -->
-  <div id="storyModal" class="pointer-events-none fixed inset-0 z-40 flex items-center justify-center bg-black/70 p-4 opacity-0 backdrop-blur-md transition-opacity" aria-hidden="true">
-    <div class="story-modal glass w-full max-w-lg translate-y-5 scale-[.98] overflow-hidden rounded-3xl opacity-0 shadow-2xl transition-all">
-      <div class="relative">
-        <img id="modalImage" src="" alt="" class="h-56 w-full object-cover" />
-        <button id="closeStory" class="focus-ring absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-xl bg-black/45 text-xl text-white backdrop-blur" aria-label="Close story">×</button>
-      </div>
-      <div class="p-6">
-        <p id="modalCategory" class="mb-2 text-[10px] font-bold uppercase tracking-[.2em] text-cyan-300"></p>
-        <h2 id="modalTitle" class="text-xl font-bold leading-8 text-white"></h2>
-        <p id="modalDescription" class="mt-3 text-sm leading-7 text-slate-400"></p>
-        <div class="mt-6 flex flex-wrap gap-2">
-          <button id="modalSummarize" class="focus-ring rounded-xl bg-violet-500 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-violet-400">✦ Summarize with demo AI</button>
-          <button id="modalAsk" class="focus-ring rounded-xl border border-white/10 bg-white/[.05] px-4 py-2.5 text-xs font-semibold text-slate-200 hover:bg-white/10">Ask a question</button>
-        </div>
-      </div>
+<body class="bg-white text-ink font-sans">
+<nav class="sticky top-0 z-20 bg-white/70 backdrop-blur-xl border-b border-black/5">
+  <div class="max-w-5xl mx-auto px-5 py-4 flex flex-wrap items-center gap-6">
+    <b class="text-xl font-extrabold mr-auto">⚡ VoltVan</b>
+    <button id="menuBtn" class="sm:hidden" aria-expanded="false">Menu</button>
+    <div id="menu" class="hidden sm:flex w-full sm:w-auto flex-col sm:flex-row gap-4 text-sm font-semibold">
+      <a href="#trips" class="hover:text-brand">Trips</a>
+      <a href="#mine" class="hover:text-brand">My bookings</a>
+      <a href="#contact" class="hover:text-brand">Contact</a>
     </div>
   </div>
+</nav>
 
-  <!-- GSAP animation libraries -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<header class="relative overflow-hidden bg-[radial-gradient(circle_at_85%_20%,#ffe0c7,transparent_45%),radial-gradient(circle_at_10%_60%,#e5edff,transparent_40%)] text-ink pt-14">
+  <div class="absolute right-[8%] top-10 size-44 rounded-full bg-gradient-to-br from-amber-300 to-orange-500 shadow-[0_0_90px_#fb923c] animate-rise"></div>
+  <div class="relative max-w-5xl mx-auto px-5">
+    <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight">Ride the hills<br><span class="bg-gradient-to-r from-orange-600 to-pink-600 bg-clip-text text-transparent">on pure electric.</span></h1>
+    <form id="search" class="mt-8 grid gap-3 sm:grid-cols-4 bg-white/80 backdrop-blur-xl p-4 rounded-3xl border border-black/5 shadow-2xl shadow-orange-500/20">
+      <label class="text-xs font-semibold">Going to<select id="to" class="mt-1 w-full rounded-xl bg-slate-100 p-3 text-sm"><option>All</option><option>Pokhara</option><option>Chitwan</option><option>Dhulikhel</option></select></label>
+      <label class="text-xs font-semibold">Date<input id="date" type="date" required class="mt-1 w-full rounded-xl bg-slate-100 p-3 text-sm"></label>
+      <label class="text-xs font-semibold">Passengers<input id="pax" type="number" min="1" max="6" value="1" required class="mt-1 w-full rounded-xl bg-slate-100 p-3 text-sm"></label>
+      <button class="rounded-xl bg-gradient-to-r from-orange-600 to-pink-600 text-white font-semibold p-3 hover:-translate-y-1 transition">Search vans</button>
+    </form>
+  </div>
+  <div class="relative h-44 mt-4" aria-hidden="true">
+    <svg class="absolute bottom-8 w-full h-36" viewBox="0 0 1000 200" preserveAspectRatio="none"><path d="M0 200V110L140 50L250 130L420 20L580 140L720 60L860 130L1000 70V200Z" fill="#ffd2b0"/><path d="M0 200V160L180 100L330 170L520 90L700 175L850 120L1000 160V200Z" fill="#ff9d5c"/></svg>
+    <div class="absolute bottom-0 h-9 w-full bg-slate-900"></div>
+    <div class="absolute bottom-4 h-1 w-full animate-road bg-[repeating-linear-gradient(90deg,#ffc633_0_40px,transparent_40px_80px)]"></div>
+    <div class="absolute bottom-4 left-[12%] w-52 animate-drive">
+      <svg viewBox="0 0 230 110"><path d="M8 30Q8 12 28 12H148Q166 12 180 30L198 52L224 63V86Q224 92 216 92H14Q8 92 8 84Z" fill="#f26a0f"/><path d="M22 24H62V52H22ZM70 24H112V52H70ZM120 24H156L180 52H120Z" fill="#cfe9ff"/><g fill="#10192a" stroke="#cfd9e4" stroke-width="5"><circle cx="50" cy="92" r="15"/><circle cx="180" cy="92" r="15"/></g></svg>
+    </div>
+  </div>
+</header>
 
-  <script>
-    (() => {
-      "use strict";
+<main class="max-w-5xl mx-auto px-5 py-10 space-y-14">
+  <section class="rounded-3xl bg-gradient-to-r from-slate-900 to-indigo-950 text-white p-8 shadow-2xl shadow-indigo-900/30 flex flex-wrap justify-between items-center gap-4">
+    <div><h2 class="text-2xl font-extrabold">Weekend in Pokhara?</h2><p class="text-glow">Lakeside is a 6 hour electric ride away.</p></div>
+    <button id="promo" class="rounded-xl bg-brand px-5 py-3 font-semibold">See Pokhara vans</button>
+  </section>
+  <section id="trips" class="scroll-mt-24">
+    <div class="flex flex-wrap justify-between gap-3 mb-5">
+      <h2 class="text-2xl font-extrabold">Available vans</h2>
+      <select id="sort" aria-label="Sort trips" class="bg-card border border-black/10 rounded-xl px-3 py-2 text-sm"><option value="order">Earliest first</option><option value="fare">Lowest fare</option></select>
+    </div>
+    <div id="list" class="grid gap-6 md:grid-cols-2"></div>
+  </section>
+  <section id="mine" class="scroll-mt-24"><h2 class="text-2xl font-extrabold mb-3">My bookings</h2><ul id="bookings" class="space-y-3"><li>No bookings yet. Pick a van to reserve your seat.</li></ul></section>
+</main>
+<footer id="contact" class="bg-slate-900 text-white text-center p-8"><b>VoltVan</b><p>Kalanki pickup point, Kathmandu<br>hello@example.com</p></footer>
 
-      // ------------------------------------------------------------
-      // Story data. Replace the sample copy and image URLs with your
-      // own licensed editorial content before publishing commercially.
-      // ------------------------------------------------------------
-      const stories = [
-        {
-          id: 1,
-          category: "Food & Lifestyle",
-          title: "५ सर्वोत्तम पेय, जुन घरमै बनाउन सकिन्छ",
-          count: 6,
-          image: "https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=900&q=82",
-          alt: "Refreshing drinks served in glasses",
-          description: "घरमै सजिलै बनाउन सकिने पेय पदार्थबारे उपयोगी विचार र सामान्य सुझावहरूको संग्रह। आफ्नो स्वाद, उपलब्ध सामग्री र खानपानको आवश्यकताअनुसार विकल्प छान्नुहोस्।",
-          summary: "यो स्टोरीमा घरमै बनाउन सकिने विभिन्न पेय विकल्पबारे चर्चा गरिएको छ। मुख्य कुरा: उपलब्ध सामग्री प्रयोग गर्नुहोस्, चिनीको मात्रा सन्तुलित राख्नुहोस् र आफ्नो स्वादअनुसार पेय तयार गर्नुहोस्।"
-        },
-        {
-          id: 2,
-          category: "Style & Culture",
-          title: "चाँदीको औंठी किन लगाउने ?",
-          count: 6,
-          image: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=900&q=82",
-          alt: "Minimal silver rings",
-          description: "चाँदीका गहनाको शैली, परम्परा, हेरचाह र दैनिक प्रयोगका विषयमा जानकारीमूलक सामग्री।",
-          summary: "यस स्टोरीले चाँदीको औंठीलाई फेसन, व्यक्तिगत रुचि र सांस्कृतिक परम्परासँग जोडेर हेर्छ। औंठी छान्दा डिजाइन, फिट, गुणस्तर र नियमित सफाइमा ध्यान दिनु उपयोगी हुन्छ।"
-        },
-        {
-          id: 3,
-          category: "Wellness",
-          title: "गलत सिरानीमा सुतेँ के हुन्छ ?",
-          count: 7,
-          image: "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=900&q=82",
-          alt: "Comfortable bedroom with pillows",
-          description: "सुत्ने आसन, सिरानीको उचाइ र आरामदायी निद्राका लागि उपयोगी सामान्य जानकारी।",
-          summary: "सिरानीको उचाइ र सपोर्टले सुत्दा घाँटी तथा टाउकोको आराममा प्रभाव पार्न सक्छ। सबैका लागि एउटै सिरानी उपयुक्त हुँदैन; आरामदायी स्थिति र व्यक्तिगत आवश्यकता महत्त्वपूर्ण हुन्छ। लगातार दुखाइ भए स्वास्थ्यकर्मीसँग सल्लाह लिनुहोस्।"
-        },
-        {
-          id: 4,
-          category: "Food & Wellness",
-          title: "७ खानेकुरा, जुन खाली पेटमा खान हुँदैन",
-          count: 7,
-          image: "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=82",
-          alt: "A colorful selection of fresh food",
-          description: "खाली पेटमा खानेकुराले फरक व्यक्तिमा फरक प्रतिक्रिया दिन सक्छ। खानपानबारे सन्तुलित र व्यवहारिक जानकारी।",
-          summary: "खाली पेटमा कुनै खानेकुरा सबैका लागि हानिकारक हुन्छ भन्ने सामान्य नियम छैन। अमिलो, धेरै मसलेदार वा क्याफिनयुक्त खानेकुराले केही व्यक्तिलाई असहज बनाउन सक्छ। आफ्नो सहनशीलता र स्वास्थ्य अवस्थाअनुसार खानु राम्रो हुन्छ।"
-        },
-        {
-          id: 5,
-          category: "Personal Care",
-          title: "पुरुष सौन्दर्य : दाह्रीको हेरचाह कसरी गर्ने ?",
-          count: 7,
-          image: "https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=900&q=82",
-          alt: "Men's grooming tools on a counter",
-          description: "दाह्री सफा राख्ने, मिलाउने र छालाको हेरचाह गर्ने आधारभूत तरिकाबारे सामग्री।",
-          summary: "दाह्रीको नियमित सफाइ, आवश्यकताअनुसार ट्रिमिङ, सफा तौलिया र छालालाई सुहाउने मोइस्चराइजर उपयोगी हुन्छन्। नयाँ उत्पादन प्रयोग गर्दा छालाको प्रतिक्रिया हेर्नुहोस्।"
-        }
-      ];
+<dialog id="drawer" aria-label="Booking" class="m-0 ml-auto h-full max-h-full w-full max-w-md overflow-y-auto bg-card text-ink p-6 open:animate-slide backdrop:bg-slate-900/60 backdrop:backdrop-blur-sm">
+  <button id="close" class="float-right size-10 rounded-full bg-bg" aria-label="Close">✕</button>
+  <div id="panel"></div>
+</dialog>
 
-      const track = document.getElementById("storyTrack");
-      const progress = document.getElementById("trackProgress");
-      const aiPanel = document.getElementById("aiPanel");
-      const chatWindow = document.getElementById("chatWindow");
-      const chatMessages = document.getElementById("chatMessages");
-      const chatInput = document.getElementById("chatInput");
-      const chatForm = document.getElementById("chatForm");
-      const storyModal = document.getElementById("storyModal");
-      let activeStory = stories[0];
-      let lastFocusedElement = null;
-      let chatBusy = false;
+<script>
+// Sample data: replace with your own trips
+const trips=[
+ {id:1,to:"Pokhara",order:700,time:"7:00 AM",dur:"6 h",fare:1200,batt:96,taken:[2,5,8]},
+ {id:2,to:"Chitwan",order:830,time:"8:30 AM",dur:"5 h",fare:900,batt:88,taken:[1,3,4,9]},
+ {id:3,to:"Pokhara",order:1300,time:"1:00 PM",dur:"6 h",fare:1100,batt:91,taken:[6]},
+ {id:4,to:"Dhulikhel",order:1600,time:"4:00 PM",dur:"1.5 h",fare:300,batt:74,taken:[7,10]}
+];
+const $=s=>document.querySelector(s), rs=n=>"Rs "+n.toLocaleString("en-IN");
+const booked={}; // seats per trip and date, kept until refresh
+const now=new Date();now.setMinutes(now.getMinutes()-now.getTimezoneOffset());
+$("#date").value=$("#date").min=now.toISOString().slice(0,10);
+let query={to:"All",date:$("#date").value,pax:1}, cur, picked=[];
+const taken=t=>[...t.taken,...(booked[t.id+query.date]||[])];
+const btn="w-full rounded-xl bg-brand text-white font-semibold py-3 disabled:opacity-40";
 
-      // Escape user-provided strings before inserting into HTML.
-      const escapeHTML = (value) => String(value).replace(/[&<>"']/g, (char) => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      })[char]);
+function render(){
+  const key=$("#sort").value;
+  const found=trips.filter(t=>query.to==="All"||t.to===query.to).sort((a,b)=>a[key]-b[key]);
+  $("#list").innerHTML=found.map((t,i)=>{const left=11-taken(t).length;return `
+   <article class="animate-up bg-card rounded-3xl border border-black/5 p-6 shadow-xl shadow-slate-200 hover:-translate-y-2 hover:shadow-2xl hover:shadow-orange-500/20 transition duration-300" style="animation-delay:${i*80}ms">
+    <div class="flex justify-between gap-3"><h3 class="font-extrabold text-lg">Kathmandu to ${t.to}</h3><b>${rs(t.fare)}</b></div>
+    <p class="text-sm my-2">${t.time}, ${t.dur}. ${left} seats left</p>
+    <div class="h-2 rounded bg-bg mb-4" role="img" aria-label="Battery ${t.batt}%"><div class="h-full rounded bg-amber-400" style="width:${t.batt}%"></div></div>
+    <button class="${btn}" data-trip="${t.id}" ${left<query.pax?"disabled":""}>${left<query.pax?"Not enough seats":"Book seats"}</button>
+   </article>`}).join("");
+}
+const steps=n=>`<div class="flex gap-2 my-4" aria-label="Step ${n} of 3">${[1,2,3].map(i=>`<span class="h-2 flex-1 rounded ${i<=n?"bg-brand":"bg-bg"}"></span>`).join("")}</div>`;
+const head=()=>`<h2 class="text-2xl font-extrabold">To ${cur.to}</h2><p class="text-sm">${query.date} at ${cur.time}, from Kalanki</p>`;
 
-      function renderStories() {
-        track.innerHTML = stories.map((story) => `
-          <article class="story-card glass group relative w-[265px] flex-none overflow-hidden rounded-[1.5rem] border border-white/[.09] sm:w-[290px]" data-story-id="${story.id}" tabindex="0" role="button" aria-label="Open story: ${escapeHTML(story.title)}">
-            <div class="relative h-48 overflow-hidden">
-              <img class="card-image h-full w-full object-cover" src="${story.image}" alt="${escapeHTML(story.alt)}" loading="lazy" decoding="async" />
-              <div class="absolute inset-0 bg-gradient-to-t from-[#0b1222]/80 via-transparent to-transparent"></div>
-              <span class="absolute left-4 top-4 rounded-full border border-white/20 bg-black/30 px-3 py-1.5 text-[9px] font-bold uppercase tracking-[.16em] text-white backdrop-blur-md">${escapeHTML(story.category)}</span>
-              <span class="absolute bottom-4 right-4 rounded-full border border-white/20 bg-black/35 px-3 py-1 text-[10px] font-bold text-white backdrop-blur-md">${story.count} stories</span>
-              <span class="absolute bottom-4 left-4 grid h-9 w-9 place-items-center rounded-xl border border-white/20 bg-white/15 text-white backdrop-blur-md transition group-hover:bg-violet-500">↗</span>
-            </div>
-            <div class="p-5">
-              <h3 class="min-h-[3.5rem] font-nepali text-[15px] font-bold leading-7 text-white">${escapeHTML(story.title)}</h3>
-              <div class="mt-5 flex items-center justify-between border-t border-white/[.08] pt-4">
-                <span class="text-[10px] font-medium text-slate-500">Quick read</span>
-                <span class="inline-flex items-center gap-1.5 text-[10px] font-bold text-violet-200">Explore story <span aria-hidden="true">→</span></span>
-              </div>
-            </div>
-          </article>
-        `).join("");
-
-        track.querySelectorAll(".story-card").forEach((card) => {
-          const open = () => openStory(Number(card.dataset.storyId));
-          card.addEventListener("click", open);
-          card.addEventListener("keydown", (event) => {
-            if (event.key === "Enter" || event.key === " ") {
-              event.preventDefault();
-              open();
-            }
-          });
-        });
-
-        attachTilt();
-      }
-
-      function attachTilt() {
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-        if (window.matchMedia("(pointer: coarse)").matches) return;
-
-        track.querySelectorAll(".story-card").forEach((card) => {
-          card.addEventListener("pointermove", (event) => {
-            const rect = card.getBoundingClientRect();
-            const x = (event.clientX - rect.left) / rect.width;
-            const y = (event.clientY - rect.top) / rect.height;
-            const rotateY = (x - 0.5) * 7;
-            const rotateX = (0.5 - y) * 7;
-            card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-3px)`;
-          });
-          card.addEventListener("pointerleave", () => {
-            card.style.transform = "";
-          });
-        });
-      }
-
-      // Story rail controls and scroll progress.
-      document.getElementById("nextBtn").addEventListener("click", () => {
-        track.scrollBy({ left: 315, behavior: "smooth" });
-      });
-      document.getElementById("prevBtn").addEventListener("click", () => {
-        track.scrollBy({ left: -315, behavior: "smooth" });
-      });
-
-      function updateProgress() {
-        const max = track.scrollWidth - track.clientWidth;
-        const ratio = max > 0 ? track.scrollLeft / max : 1;
-        progress.style.width = `${Math.max(12, ratio * 100)}%`;
-      }
-      track.addEventListener("scroll", updateProgress, { passive: true });
-      window.addEventListener("resize", updateProgress);
-      renderStories();
-      updateProgress();
-
-      // Story modal.
-      function openStory(id) {
-        activeStory = stories.find((story) => story.id === id) || stories[0];
-        document.getElementById("modalImage").src = activeStory.image;
-        document.getElementById("modalImage").alt = activeStory.alt;
-        document.getElementById("modalCategory").textContent = activeStory.category;
-        document.getElementById("modalTitle").textContent = activeStory.title;
-        document.getElementById("modalDescription").textContent = activeStory.description;
-        lastFocusedElement = document.activeElement;
-        storyModal.classList.remove("pointer-events-none", "opacity-0");
-        storyModal.setAttribute("aria-hidden", "false");
-        const panel = storyModal.querySelector(".story-modal");
-        panel.classList.remove("translate-y-5", "scale-[.98]", "opacity-0");
-        document.getElementById("closeStory").focus();
-      }
-
-      function closeStory() {
-        storyModal.classList.add("pointer-events-none", "opacity-0");
-        storyModal.setAttribute("aria-hidden", "true");
-        const panel = storyModal.querySelector(".story-modal");
-        panel.classList.add("translate-y-5", "scale-[.98]", "opacity-0");
-        if (lastFocusedElement) lastFocusedElement.focus();
-      }
-
-      document.getElementById("closeStory").addEventListener("click", closeStory);
-      storyModal.addEventListener("click", (event) => {
-        if (event.target === storyModal) closeStory();
-      });
-
-      // AI assistant panel.
-      function openAI() {
-        lastFocusedElement = document.activeElement;
-        aiPanel.classList.remove("pointer-events-none", "opacity-0");
-        aiPanel.setAttribute("aria-hidden", "false");
-        document.getElementById("chatBackdrop").classList.remove("opacity-0");
-        chatWindow.classList.remove("translate-y-8", "opacity-0");
-        setTimeout(() => chatInput.focus(), 180);
-      }
-
-      function closeAI() {
-        aiPanel.classList.add("pointer-events-none", "opacity-0");
-        aiPanel.setAttribute("aria-hidden", "true");
-        document.getElementById("chatBackdrop").classList.add("opacity-0");
-        chatWindow.classList.add("translate-y-8", "opacity-0");
-        if (lastFocusedElement) lastFocusedElement.focus();
-      }
-
-      document.querySelectorAll("[data-open-ai]").forEach((button) => button.addEventListener("click", openAI));
-      document.getElementById("closeChat").addEventListener("click", closeAI);
-      document.getElementById("chatBackdrop").addEventListener("click", closeAI);
-
-      function addMessage(text, sender = "ai") {
-        const wrapper = document.createElement("div");
-        wrapper.className = `chat-bubble flex items-start gap-2.5 ${sender === "user" ? "justify-end" : ""}`;
-
-        const bubble = document.createElement("div");
-        bubble.className = sender === "user"
-          ? "max-w-[85%] rounded-2xl rounded-tr-sm bg-violet-500 px-3.5 py-3 text-xs leading-6 text-white"
-          : "max-w-[85%] rounded-2xl rounded-tl-sm border border-white/[.08] bg-white/[.055] px-3.5 py-3 text-xs leading-6 text-slate-300";
-        bubble.textContent = text;
-
-        if (sender === "ai") {
-          const avatar = document.createElement("span");
-          avatar.className = "grid h-7 w-7 flex-none place-items-center rounded-lg bg-violet-400/15 text-xs text-violet-200";
-          avatar.textContent = "✦";
-          wrapper.append(avatar, bubble);
-        } else {
-          wrapper.appendChild(bubble);
-        }
-
-        chatMessages.appendChild(wrapper);
-        chatMessages.scrollTop = chatMessages.scrollHeight;
-      }
-
-      function addTyping() {
-        const row = document.createElement("div");
-        row.id = "typingIndicator";
-        row.className = "chat-bubble flex items-start gap-2.5";
-        row.innerHTML = '<span class="grid h-7 w-7 flex-none place-items-center rounded-lg bg-violet-400/15 text-xs text-violet-200">✦</span><div class="flex items-center gap-1 rounded-2xl rounded-tl-sm border border-white/[.08] bg-white/[.055] px-4 py-3"><span class="typing-dot h-1.5 w-1.5 rounded-full bg-violet-200"></span><span class="typing-dot h-1.5 w-1.5 rounded-full bg-violet-200"></span><span class="typing-dot h-1.5 w-1.5 rounded-full bg-violet-200"></span></div>';
-        chatMessages.appendChild(row);
-        chatMessages.scrollTop = chatMessages.scrollHeight;
-      }
-
-      function getDemoAnswer(question) {
-        const q = question.toLowerCase();
-
-        if (q.includes("summar") || q.includes("पहिलो") || q.includes("first story") || q.includes("पहिलो स्टोरी")) {
-          return `पहिलो स्टोरीको छोटो सारांश:\n${stories[0].summary}\n\nयो नमुना सारांश हो, वास्तविक लेखको पूर्ण विश्लेषण होइन।`;
-        }
-
-        if (q.includes("silver") || q.includes("चाँदी") || q.includes("ring") || q.includes("औंठी")) {
-          return stories[1].summary;
-        }
-
-        if (q.includes("pillow") || q.includes("सिरानी") || q.includes("sleep") || q.includes("निद्रा")) {
-          return stories[2].summary;
-        }
-
-        if (q.includes("food") || q.includes("खानेकुरा") || q.includes("खाली पेट")) {
-          return stories[3].summary;
-        }
-
-        if (q.includes("beard") || q.includes("दाह्री") || q.includes("groom")) {
-          return stories[4].summary;
-        }
-
-        if (q.includes("learn") || q.includes("यी स्टोरी") || q.includes("these stories") || q.includes("all stories")) {
-          return "यी स्टोरीहरूबाट खानपानमा सन्तुलन, व्यक्तिगत हेरचाह, आरामदायी निद्रा र दैनिक जीवनका साना छनोटबारे सामान्य जानकारी लिन सकिन्छ। कुनै पनि स्वास्थ्यसम्बन्धी निर्णय गर्दा भरपर्दो स्रोत र योग्य स्वास्थ्यकर्मीको सल्लाहलाई प्राथमिकता दिनुहोस्।";
-        }
-
-        if (q.includes("hello") || q.includes("hi") || q.includes("नमस्ते")) {
-          return "नमस्ते! 👋 तपाईं कुन विषयबारे जान्न चाहनुहुन्छ? म अहिले पेय पदार्थ, चाँदीको औंठी, सिरानी, खानपान र दाह्रीको हेरचाहसम्बन्धी नमुना उत्तर दिन सक्छु।";
-        }
-
-        return "राम्रो प्रश्न! म अहिले demo mode मा चलिरहेको छु, त्यसैले यस पेजका केही नमुना स्टोरीसँग सम्बन्धित predefined उत्तर मात्र दिन सक्छु। तपाईं पेय पदार्थ, चाँदीको औंठी, सिरानी, खानपान वा दाह्रीको हेरचाहबारे सोध्न सक्नुहुन्छ।";
-      }
-
-      function sendQuestion(question) {
-        const clean = question.trim();
-        if (!clean || chatBusy) return;
-
-        addMessage(clean, "user");
-        chatInput.value = "";
-        chatBusy = true;
-        addTyping();
-
-        // Simulated response delay. Replace this with a secure backend/API call
-        // if you later want genuine AI-generated answers.
-        window.setTimeout(() => {
-          document.getElementById("typingIndicator")?.remove();
-          addMessage(getDemoAnswer(clean), "ai");
-          chatBusy = false;
-        }, 750);
-      }
-
-      chatForm.addEventListener("submit", (event) => {
-        event.preventDefault();
-        sendQuestion(chatInput.value);
-      });
-
-      document.querySelectorAll(".suggestion").forEach((button) => {
-        button.addEventListener("click", () => sendQuestion(button.dataset.prompt || ""));
-      });
-
-      document.getElementById("modalSummarize").addEventListener("click", () => {
-        closeStory();
-        openAI();
-        sendQuestion(`Summarize ${activeStory.title}`);
-      });
-
-      document.getElementById("modalAsk").addEventListener("click", () => {
-        closeStory();
-        openAI();
-        chatInput.value = `Tell me more about: ${activeStory.title}`;
-        chatInput.focus();
-      });
-
-      // Keyboard escape handling.
-      document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape") {
-          if (!aiPanel.classList.contains("pointer-events-none")) closeAI();
-          if (!storyModal.classList.contains("pointer-events-none")) closeStory();
-        }
-      });
-
-      // GSAP progressive enhancement: the page remains usable without GSAP.
-      function initMotion() {
-        if (!window.gsap || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-        if (window.ScrollTrigger) {
-          gsap.registerPlugin(ScrollTrigger);
-        }
-
-        gsap.from(".hero-copy > *", {
-          opacity: 0,
-          y: 22,
-          duration: 0.75,
-          stagger: 0.11,
-          ease: "power3.out",
-          clearProps: "all"
-        });
-
-        gsap.from(".hero-visual", {
-          opacity: 0,
-          y: 28,
-          scale: 0.97,
-          duration: 1,
-          delay: 0.25,
-          ease: "power3.out",
-          clearProps: "all"
-        });
-
-        if (window.ScrollTrigger) {
-          gsap.from(".section-heading > *", {
-            scrollTrigger: { trigger: "#stories", start: "top 82%" },
-            opacity: 0,
-            y: 24,
-            duration: 0.7,
-            stagger: 0.12,
-            ease: "power3.out",
-            clearProps: "all"
-          });
-
-          gsap.from(".story-card", {
-            scrollTrigger: { trigger: "#storyTrack", start: "top 85%" },
-            opacity: 0,
-            y: 30,
-            duration: 0.65,
-            stagger: 0.1,
-            ease: "power3.out",
-            clearProps: "all"
-          });
-
-          gsap.from(".ai-banner", {
-            scrollTrigger: { trigger: ".ai-banner", start: "top 85%" },
-            opacity: 0,
-            y: 35,
-            duration: 0.8,
-            ease: "power3.out",
-            clearProps: "all"
-          });
-        }
-      }
-
-      // Scripts are deferred; wait one frame for CDN libraries to be ready.
-      window.addEventListener("load", initMotion, { once: true });
-    })();
-  </script>
+function seatStep(){
+  let n=0;
+  const seat=()=>{const s=++n,on=picked.includes(s);return `<button data-seat="${s}" aria-label="Seat ${s}" aria-pressed="${on}" ${taken(cur).includes(s)?"disabled":""} class="h-12 rounded-t-2xl rounded-b-md border-2 border-ink/30 transition hover:scale-110 disabled:opacity-25 disabled:line-through ${on?"bg-brand text-white":"bg-bg"}">${s}</button>`};
+  let map=seat()+'<i></i><i></i><span class="self-center text-center text-xs">Driver</span>';
+  for(let r=0;r<3;r++)map+=seat()+seat()+"<i></i>"+seat();
+  map+=seat();
+  $("#panel").innerHTML=head()+steps(1)+`<div class="mx-auto w-60 grid grid-cols-[1fr_1fr_1rem_1fr] gap-2 border-4 border-ink/20 rounded-t-[70px] rounded-b-3xl p-4 pt-8">${map}</div>
+   <p class="flex justify-between font-semibold my-4"><span>${picked.length} of ${query.pax} seats chosen</span><span>${rs(picked.length*cur.fare)}</span></p>
+   <button id="next" class="${btn}" ${picked.length===query.pax?"":"disabled"}>Continue to details</button>`;
+}
+function detailStep(){
+  const field="w-full rounded-xl border-2 border-ink/30 bg-transparent p-3";
+  $("#panel").innerHTML=head()+steps(2)+`<form id="details" class="space-y-3">
+   <input id="name" required placeholder="Full name" aria-label="Full name" class="${field}">
+   <input type="tel" required pattern="[0-9+ ]{7,15}" placeholder="Phone number" aria-label="Phone number" class="${field}">
+   <p class="font-semibold">Seats ${picked.join(", ")}, total ${rs(picked.length*cur.fare)}</p>
+   <button class="${btn}">Confirm booking</button><button type="button" id="back" class="w-full py-2">Back to seats</button></form>`;
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.id==="menuBtn")b.setAttribute("aria-expanded",!$("#menu").classList.toggle("hidden"));
+  else if(b.dataset.trip){cur=trips.find(t=>t.id==b.dataset.trip);picked=[];seatStep();$("#drawer").showModal()}
+  else if(b.dataset.seat){
+    const s=+b.dataset.seat;
+    if(picked.includes(s))picked=picked.filter(x=>x!==s);
+    else{if(picked.length>=query.pax)picked.shift();picked.push(s)}
+    seatStep();
+  }
+  else if(b.id==="next")detailStep();
+  else if(b.id==="back")seatStep();
+  else if(b.id==="close")$("#drawer").close();
+  else if(b.id==="promo"){$("#to").value="Pokhara";$("#search").requestSubmit()}
+});
+document.addEventListener("submit",e=>{
+  e.preventDefault();
+  if(e.target.id==="search"){
+    query={to:$("#to").value,date:$("#date").value,pax:+$("#pax").value};
+    render();$("#trips").scrollIntoView();return;
+  }
+  const name=$("#name").value, info=`Kathmandu to ${cur.to}, ${query.date}, ${cur.time}. Seats ${picked.join(", ")}. ${rs(picked.length*cur.fare)}`;
+  (booked[cur.id+query.date]??=[]).push(...picked);
+  if(!$("#bookings [data-b]"))$("#bookings").innerHTML="";
+  const li=document.createElement("li");li.dataset.b="";li.className="animate-up bg-card rounded-2xl p-4 border-l-8 border-brand";li.textContent=`${name}: ${info}`;
+  $("#bookings").prepend(li);
+  $("#panel").innerHTML=steps(3)+`<div class="animate-up text-center border-4 border-dashed border-ink/30 rounded-3xl p-6"><h2 class="text-2xl font-extrabold mb-3">Booking confirmed</h2><p id="ticket"></p></div>`;
+  $("#ticket").textContent=info;
+  render();
+});
+$("#sort").onchange=render;
+render();
+</script>
 </body>
 </html>
