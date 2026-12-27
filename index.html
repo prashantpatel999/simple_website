@@ -1,870 +1,105 @@
-
-<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#071b19">
-  <title>VoltVan | Smart Electric Travel</title>
-
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif']
-          },
-          colors: {
-            brand: {
-              50: '#ecfdf5',
-              100: '#d1fae5',
-              500: '#10b981',
-              600: '#059669',
-              700: '#047857',
-              900: '#064e3b'
-            },
-            navy: '#071b19'
-          },
-          boxShadow: {
-            premium: '0 20px 60px rgba(15, 23, 42, 0.08)'
-          }
-        }
-      }
-    }
-  </script>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <style>
-    body { font-family: Inter, sans-serif; }
-    .glass {
-      background: rgba(255,255,255,.85);
-      backdrop-filter: blur(18px);
-    }
-    .hero-bg {
-      background:
-        radial-gradient(circle at 80% 20%, rgba(16,185,129,.2), transparent 30%),
-        radial-gradient(circle at 10% 80%, rgba(37,99,235,.12), transparent 30%),
-        #071b19;
-    }
-    .fade-in {
-      animation: fadeIn .45s ease both;
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(15px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .seat {
-      transition: all .2s ease;
-    }
-    .seat:not(:disabled):hover {
-      transform: translateY(-3px);
-    }
-    .seat.selected {
-      background: #059669;
-      border-color: #059669;
-      color: white;
-    }
-    dialog::backdrop {
-      background: rgba(3, 15, 13, .7);
-      backdrop-filter: blur(5px);
-    }
-    dialog[open] {
-      animation: slideIn .3s ease;
-    }
-    @keyframes slideIn {
-      from { transform: translateX(30px); opacity: 0; }
-      to { transform: translateX(0); opacity: 1; }
-    }
-    @media(prefers-reduced-motion:reduce) {
-      *, *::before, *::after {
-        animation-duration: .01ms !important;
-        transition-duration: .01ms !important;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MoMo Ghar, Nepali momo house</title>
+<meta name="claude:search" content="A demo Nepali momo restaurant website with a menu, dish details, a cart and order form, an about page and a contact page. Steaming momos in a bamboo steamer, in achar red, turmeric and dough colours.">
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Mukta:wght@400;600;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>tailwind.config={theme:{extend:{colors:{dough:'var(--dough)',card:'var(--card)',ink:'var(--ink)',achar:'#b8321f',haldi:'#eda81c',dhaniya:'#3f6b3a'},fontFamily:{d:['"Yatra One"','serif'],b:['Mukta','sans-serif']}}}}</script>
+<style>
+:root{--dough:#fbf0da;--card:#fffaf0;--ink:#3a1c12;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{color-scheme:light}
+body{background:var(--dough);color:var(--ink)}
+body:before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--dough);z-index:30}
+.btn{background:#b8321f;color:#fff;border-radius:99px;padding:.6rem 1.4rem;font-weight:800;transition:transform .2s}
+.btn:hover{transform:translateY(-2px) rotate(-1deg)}.btn:active{transform:scale(.94)}
+.field{width:100%;background:var(--card);border:2px solid #b9803f;border-radius:12px;padding:.6rem .8rem}
+.steam{animation:steam 3s ease-in infinite;opacity:0}
+@keyframes steam{30%{opacity:.7}100%{transform:translateY(-45px);opacity:0}}
+.bob{animation:bob 3s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-6px)}}
+.page{animation:in .4s ease}@keyframes in{from{opacity:0;transform:scale(.98)}}
+.pop{animation:pop .4s}@keyframes pop{50%{transform:scale(1.5)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.steam{opacity:.4}}
+.steamer{position:relative}.lid{position:absolute;inset:0;width:100%;transform:translateY(-48%) rotate(-12deg) scale(.7);animation:lift 1.6s .4s backwards;transition:transform .6s}.shut .lid{transform:none}@keyframes lift{from{transform:none}}
+.zoom{animation:zoom 9s ease-in-out infinite alternate}@keyframes zoom{to{transform:scale(1.18) translate(-3%,-2%)}}
+.feature{transition:transform .4s,box-shadow .4s}.feature:hover{transform:translateY(-8px) rotate(-1deg);box-shadow:0 20px 40px #b8321f66}
+.shine{position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,#fff5 50%,transparent 60%);animation:shine 4s infinite}@keyframes shine{0%{transform:translateX(-100%)}50%,100%{transform:translateX(100%)}}
+@media(prefers-reduced-motion:reduce){.shine{display:none}}
+</style>
 </head>
-
-<body class="bg-slate-50 text-slate-900">
-
-<!-- NAVIGATION -->
-<nav class="sticky top-0 z-40 border-b border-white/10 bg-[#071b19]/95 text-white backdrop-blur-xl">
-  <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4">
-
-    <a href="#" class="flex items-center gap-2">
-      <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500 text-xl">⚡</div>
-      <div>
-        <div class="text-xl font-extrabold tracking-tight">VoltVan</div>
-        <div class="text-[10px] tracking-[3px] text-emerald-400">ELECTRIC MOBILITY</div>
-      </div>
-    </a>
-
-    <div id="navMenu" class="hidden items-center gap-8 text-sm font-medium md:flex">
-      <a href="#trips" class="text-slate-300 transition hover:text-emerald-400">Explore Trips</a>
-      <a href="#benefits" class="text-slate-300 transition hover:text-emerald-400">Why VoltVan</a>
-      <a href="#bookings" class="text-slate-300 transition hover:text-emerald-400">My Bookings</a>
-      <a href="#contact" class="text-slate-300 transition hover:text-emerald-400">Contact</a>
-    </div>
-
-    <div class="flex items-center gap-3">
-      <button class="hidden rounded-full border border-white/20 px-5 py-2 text-sm font-semibold transition hover:bg-white/10 sm:block">
-        Login
-      </button>
-      <button id="menuBtn" class="rounded-xl border border-white/20 px-3 py-2 md:hidden" aria-label="Toggle navigation">
-        ☰
-      </button>
-    </div>
-  </div>
-
-  <div id="mobileMenu" class="hidden border-t border-white/10 px-5 py-4 md:hidden">
-    <div class="flex flex-col gap-4 text-sm">
-      <a href="#trips">Explore Trips</a>
-      <a href="#benefits">Why VoltVan</a>
-      <a href="#bookings">My Bookings</a>
-      <a href="#contact">Contact</a>
-    </div>
-  </div>
-</nav>
-
-<!-- HERO -->
-<header class="hero-bg relative overflow-hidden text-white">
-
-  <div class="pointer-events-none absolute -right-20 top-20 h-72 w-72 rounded-full bg-emerald-500/10 blur-3xl"></div>
-
-  <div class="relative mx-auto grid max-w-7xl items-center gap-12 px-5 pb-16 pt-16 lg:grid-cols-2 lg:pb-24 lg:pt-24">
-
-    <div class="fade-in">
-      <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-4 py-2 text-xs font-semibold text-emerald-300">
-        <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
-        THE FUTURE OF TRAVEL IS ELECTRIC
-      </div>
-
-      <h1 class="max-w-xl text-5xl font-extrabold leading-[1.1] tracking-tight sm:text-6xl">
-        Travel smarter.
-        <span class="text-emerald-400">Travel electric.</span>
-      </h1>
-
-      <p class="mt-6 max-w-lg text-base leading-8 text-slate-300">
-        Discover comfortable electric van journeys across Nepal.
-        Book your seat, track your ride and enjoy a smarter way to travel.
-      </p>
-
-      <div class="mt-8 flex flex-wrap gap-4">
-        <a href="#searchPanel" class="rounded-xl bg-emerald-500 px-7 py-4 text-sm font-bold text-white shadow-lg shadow-emerald-500/20 transition hover:-translate-y-1 hover:bg-emerald-400">
-          Find Your Ride →
-        </a>
-        <a href="#benefits" class="rounded-xl border border-white/20 px-7 py-4 text-sm font-semibold transition hover:bg-white/10">
-          Explore benefits
-        </a>
-      </div>
-
-      <div class="mt-12 flex gap-8 border-t border-white/10 pt-7">
-        <div>
-          <div class="text-2xl font-extrabold">100%</div>
-          <div class="mt-1 text-xs text-slate-400">Electric mobility</div>
-        </div>
-        <div>
-          <div class="text-2xl font-extrabold">24/7</div>
-          <div class="mt-1 text-xs text-slate-400">Online booking</div>
-        </div>
-        <div>
-          <div class="text-2xl font-extrabold">Easy</div>
-          <div class="mt-1 text-xs text-slate-400">Seat selection</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- VAN VISUAL -->
-    <div class="relative flex min-h-[300px] items-center justify-center lg:min-h-[420px]">
-      <div class="absolute h-64 w-64 rounded-full border border-emerald-400/10"></div>
-      <div class="absolute h-80 w-80 rounded-full border border-emerald-400/10"></div>
-      <div class="absolute h-96 w-96 rounded-full bg-emerald-400/5 blur-3xl"></div>
-
-      <div class="relative w-full max-w-lg">
-        <div class="absolute -left-2 top-0 rounded-2xl border border-white/10 bg-white/10 p-4 backdrop-blur-xl">
-          <div class="text-xs text-slate-300">Battery status</div>
-          <div class="mt-1 font-bold text-emerald-400">● Electric power</div>
-        </div>
-
-        <div class="py-16 text-center">
-          <div class="text-[140px] leading-none drop-shadow-2xl sm:text-[180px]">🚐</div>
-          <div class="mx-auto mt-3 h-2 w-56 rounded-full bg-emerald-400/30 blur-sm"></div>
-        </div>
-
-        <div class="absolute -bottom-2 right-0 rounded-2xl border border-white/10 bg-white/10 p-4 backdrop-blur-xl">
-          <div class="text-xs text-slate-300">Your next journey</div>
-          <div class="mt-1 font-bold">Kathmandu → Pokhara</div>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</header>
-
-<!-- SEARCH -->
-<section id="searchPanel" class="relative z-10 mx-auto -mt-8 max-w-7xl px-5">
-
-  <form id="searchForm" class="rounded-3xl border border-slate-100 bg-white p-5 shadow-premium md:p-8">
-
-    <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
-      <div>
-        <h2 class="text-xl font-extrabold">Where would you like to go?</h2>
-        <p class="mt-1 text-sm text-slate-500">Find your perfect electric ride.</p>
-      </div>
-      <span class="rounded-full bg-emerald-50 px-4 py-2 text-xs font-bold text-emerald-700">⚡ Smart booking</span>
-    </div>
-
-    <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-
-      <label class="text-xs font-bold text-slate-600">
-        FROM
-        <select id="from" class="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm font-semibold outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100">
-          <option>Kathmandu</option>
-          <option>Pokhara</option>
-          <option>Chitwan</option>
-          <option>Dhulikhel</option>
-        </select>
-      </label>
-
-      <label class="text-xs font-bold text-slate-600">
-        TO
-        <select id="to" class="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm font-semibold outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100">
-          <option>Pokhara</option>
-          <option>Chitwan</option>
-          <option>Dhulikhel</option>
-          <option>Kathmandu</option>
-        </select>
-      </label>
-
-      <label class="text-xs font-bold text-slate-600">
-        JOURNEY DATE
-        <input id="date" type="date" required class="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm font-semibold outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100">
-      </label>
-
-      <label class="text-xs font-bold text-slate-600">
-        PASSENGERS
-        <select id="pax" class="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm font-semibold outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100">
-          <option value="1">1 Passenger</option>
-          <option value="2">2 Passengers</option>
-          <option value="3">3 Passengers</option>
-          <option value="4">4 Passengers</option>
-          <option value="5">5 Passengers</option>
-          <option value="6">6 Passengers</option>
-        </select>
-      </label>
-    </div>
-
-    <div class="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-      <p class="text-xs text-slate-400">📍 Search available departures for the next 7 days.</p>
-      <button class="rounded-xl bg-emerald-600 px-8 py-4 text-sm font-bold text-white shadow-lg shadow-emerald-600/20 transition hover:-translate-y-1 hover:bg-emerald-700">
-        Search Available Vans →
-      </button>
-    </div>
-
-  </form>
-</section>
-
-<!-- BENEFITS -->
-<section id="benefits" class="mx-auto max-w-7xl px-5 py-20">
-
-  <div class="mb-10 text-center">
-    <span class="text-xs font-bold uppercase tracking-[3px] text-emerald-600">Why choose us</span>
-    <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">A better way to travel</h2>
-    <p class="mt-3 text-sm text-slate-500">Convenience, comfort and smarter mobility.</p>
-  </div>
-
-  <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-    <div class="rounded-3xl border border-slate-100 bg-white p-7 shadow-sm transition hover:-translate-y-2 hover:shadow-premium">
-      <div class="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-50 text-3xl">⚡</div>
-      <h3 class="font-bold">Electric Mobility</h3>
-      <p class="mt-2 text-sm leading-6 text-slate-500">Enjoy modern electric transportation with a cleaner travel experience.</p>
-    </div>
-
-    <div class="rounded-3xl border border-slate-100 bg-white p-7 shadow-sm transition hover:-translate-y-2 hover:shadow-premium">
-      <div class="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-50 text-3xl">🎫</div>
-      <h3 class="font-bold">Easy Booking</h3>
-      <p class="mt-2 text-sm leading-6 text-slate-500">Select your journey, choose seats and reserve online.</p>
-    </div>
-
-    <div class="rounded-3xl border border-slate-100 bg-white p-7 shadow-sm transition hover:-translate-y-2 hover:shadow-premium">
-      <div class="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-50 text-3xl">📍</div>
-      <h3 class="font-bold">Live Tracking</h3>
-      <p class="mt-2 text-sm leading-6 text-slate-500">Designed for convenient vehicle location visibility.</p>
-    </div>
-
-    <div class="rounded-3xl border border-slate-100 bg-white p-7 shadow-sm transition hover:-translate-y-2 hover:shadow-premium">
-      <div class="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-purple-50 text-3xl">🛡️</div>
-      <h3 class="font-bold">Secure Booking</h3>
-      <p class="mt-2 text-sm leading-6 text-slate-500">A simple booking experience with clear trip information.</p>
-    </div>
-  </div>
-</section>
-
-<!-- TRIPS -->
-<section id="trips" class="bg-white py-20">
-
-  <div class="mx-auto max-w-7xl px-5">
-
-    <div class="mb-9 flex flex-wrap items-end justify-between gap-4">
-      <div>
-        <span class="text-xs font-bold uppercase tracking-[3px] text-emerald-600">Discover journeys</span>
-        <h2 class="mt-2 text-3xl font-extrabold">Available departures</h2>
-        <p id="resultText" class="mt-2 text-sm text-slate-500">Choose your preferred departure.</p>
-      </div>
-
-      <select id="sort" class="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-semibold outline-none">
-        <option value="order">Earliest departure</option>
-        <option value="fare">Lowest fare</option>
-      </select>
-    </div>
-
-    <div id="tripList" class="grid gap-6 md:grid-cols-2"></div>
-
-    <div id="empty" class="hidden rounded-3xl border border-dashed border-slate-300 py-16 text-center">
-      <div class="text-5xl">🚐</div>
-      <h3 class="mt-4 font-bold">No departures found</h3>
-      <p class="mt-2 text-sm text-slate-500">Try another date or destination.</p>
-    </div>
-
-  </div>
-</section>
-
-<!-- BOOKINGS -->
-<section id="bookings" class="mx-auto max-w-7xl px-5 py-20">
-
-  <div class="mb-8">
-    <span class="text-xs font-bold uppercase tracking-[3px] text-emerald-600">Your journeys</span>
-    <h2 class="mt-2 text-3xl font-extrabold">My bookings</h2>
-    <p class="mt-2 text-sm text-slate-500">View bookings created in this demo session.</p>
-  </div>
-
-  <div id="bookingList" class="space-y-4">
-    <div class="rounded-3xl border border-dashed border-slate-300 bg-white p-10 text-center">
-      <div class="text-4xl">🎫</div>
-      <p class="mt-3 font-semibold">No bookings yet</p>
-      <p class="mt-1 text-sm text-slate-500">Your booked tickets will appear here.</p>
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer id="contact" class="bg-[#071b19] text-white">
-  <div class="mx-auto grid max-w-7xl gap-10 px-5 py-14 md:grid-cols-3">
-
-    <div>
-      <div class="flex items-center gap-2 text-xl font-extrabold">
-        ⚡ VoltVan
-      </div>
-      <p class="mt-4 max-w-sm text-sm leading-7 text-slate-400">
-        Connecting people and destinations through convenient electric mobility.
-      </p>
-    </div>
-
-    <div>
-      <h3 class="font-bold">Quick links</h3>
-      <div class="mt-4 flex flex-col gap-3 text-sm text-slate-400">
-        <a href="#trips" class="hover:text-emerald-400">Explore trips</a>
-        <a href="#benefits" class="hover:text-emerald-400">Our benefits</a>
-        <a href="#bookings" class="hover:text-emerald-400">My bookings</a>
-      </div>
-    </div>
-
-    <div>
-      <h3 class="font-bold">Contact</h3>
-      <p class="mt-4 text-sm leading-7 text-slate-400">
-        Kathmandu, Nepal<br>
-        hello@voltvan.com<br>
-        +977 9800000000
-      </p>
-    </div>
-
-  </div>
-
-  <div class="border-t border-white/10 px-5 py-5 text-center text-xs text-slate-500">
-    © 2026 VoltVan. All rights reserved.
-  </div>
-</footer>
-
-<!-- BOOKING DRAWER -->
-<dialog id="bookingDialog" class="m-0 ml-auto h-full max-h-full w-full max-w-lg overflow-y-auto bg-white p-0 text-slate-900 backdrop:bg-black/70">
-
-  <div class="sticky top-0 z-10 flex items-center justify-between border-b border-slate-100 bg-white px-6 py-5">
-    <div>
-      <h2 class="font-extrabold">Reserve your seat</h2>
-      <p class="text-xs text-slate-400">Complete your booking in a few steps</p>
-    </div>
-    <button id="closeDialog" class="rounded-full bg-slate-100 px-4 py-2 hover:bg-slate-200" aria-label="Close booking">✕</button>
-  </div>
-
-  <div class="p-6">
-    <div id="bookingContent"></div>
-  </div>
-
-</dialog>
-
+<body class="font-b text-lg">
+<header class="sticky z-20 bg-dough border-b-2 border-[#b9803f]/40" style="top:env(safe-area-inset-top,0px)">
+<nav class="max-w-6xl mx-auto flex flex-wrap items-center gap-x-8 gap-y-2 px-5 py-3 font-semibold">
+<a href="#home" class="font-d text-2xl text-achar mr-auto">म:म: घर</a>
+<a href="#home">Home</a><a href="#menu">Menu</a><a href="#about">About</a><a href="#contact">Contact</a>
+<a href="#order" class="btn !py-1">Cart <span id="count" class="inline-block">0</span></a>
+</nav></header>
+<main id="app" class="max-w-6xl mx-auto px-5 py-8 min-h-[70vh]"></main>
+<footer class="bg-achar text-[#fbf0da] mt-10"><div class="max-w-6xl mx-auto px-5 py-10 grid sm:grid-cols-3 gap-8"><div><p class="font-d text-2xl text-haldi">म:म: घर</p><p>Hand-pleated Nepali momo.</p></div><div class="flex flex-col"><b>Explore</b><a href="#menu">Menu</a><a href="#about">About</a><a href="#contact">Contact</a></div><div><b>Hours</b><p>10:00 am to 9:00 pm daily</p></div></div><div class="border-t border-white/25 text-center text-base p-4"><p>Demo website, so no real orders are taken.</p><p>Photos belong to their owners.</p></div></footer>
+<div id="toast" role="status" class="fixed left-1/2 -translate-x-1/2 bg-dhaniya text-white px-5 py-2 rounded-full transition opacity-0 pointer-events-none z-30" style="bottom:calc(1rem + env(safe-area-inset-bottom,0px))"></div>
 <script>
-const $ = selector => document.querySelector(selector);
-const money = amount => 'Rs. ' + amount.toLocaleString('en-IN');
+const M=[
+{id:'steam',n:'Steam momo',np:'बफ म:म:',p:180,f:'Buff',c:'#f6e2b8',d:'The Kathmandu classic. Juicy minced buff with onion, ginger and timur, served with tomato-sesame achar.'},
+{id:'jhol',n:'Jhol momo',np:'झोल म:म:',p:220,f:'Chicken',c:'#f3d79a',j:'#e08a1e',d:'Chicken momos swimming in a warm, tangy sesame and tomato broth. Drink the jhol to the last drop.'},
+{id:'kothey',n:'Kothey momo',np:'कोथे म:म:',p:210,f:'Chicken',c:'#d99a3d',d:'Pan-fried on one side until golden and crisp, soft and steamed on top.'},
+{id:'c',n:'C momo',np:'सी म:म:',p:240,f:'Buff',c:'#c4432b',d:'Fried momos tossed hot with capsicum, onion and a fiery chilli sauce.'},
+{id:'veg',n:'Veg momo',np:'भेज म:म:',p:150,f:'Vegetarian',c:'#dfe3b0',d:'Cabbage, paneer, carrot and spring onion in thin, hand-rolled dough.'},
+{id:'fry',n:'Fried momo',np:'फ्राई म:म:',p:200,f:'Vegetarian',c:'#c98527',d:'Deep-fried vegetable momos with a crunchy shell and spicy achar.'}];
+let cart={};try{cart=JSON.parse(localStorage.getItem('momo'))||{}}catch(e){}
+const $=s=>document.querySelector(s);
+
+const momo=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-40 18C-42-5-18-16-4-30Q0-36 4-30C18-16 42-5 40 18Q0 36-40 18Z" fill="${c}" stroke="#8a5523" stroke-width="2"/><path d="M0-30Q-10-10-24 0M0-30Q-3-8-7 4M0-30Q4-8 9 4M0-30Q11-10 25 0" fill="none" stroke="#8a5523" stroke-width="1.6" opacity=".6"/></g>`;
+const steam=x=>[0,1,2].map(i=>`<path class="steam" style="animation-delay:${i}s" d="M${x+i*34} 75q-14-14 0-28t0-28" fill="none" stroke="#b9a58c" stroke-width="5" stroke-linecap="round"/>`).join('');
+const W='https://commons.wikimedia.org/wiki/Special:FilePath/';
+const PHOTO={steam:'https://as2.ftcdn.net/jpg/06/83/51/85/1000_F_683518581_UdnWPhPTPhqdONBN5YX48cBJ5zQ34Cap.jpg',jhol:'https://pd.w.org/2026/06/3876a299d4eca8938.31926589-768x576.jpg',c:W+encodeURIComponent('C-Momo – Spicy Chilly Momo of Nepal.jpg')+'?width=800',veg:'https://as2.ftcdn.net/v2/jpg/07/39/27/69/1000_F_739276940_3YuCdMRdkn3WmKG2VBRWPHcjZkb1Y6dl.jpg'};
+const art=m=>PHOTO[m.id]?`<div class="relative w-full h-full flex items-center">${draw(m)}<img src="${PHOTO[m.id]}" alt="${m.n}" class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()"></div>`:draw(m);
+const draw=m=>`<svg viewBox="0 0 200 160" class="w-full" role="img" aria-label="${m.n}">${steam(64)}<ellipse cx="100" cy="125" rx="88" ry="28" fill="${m.j||'#b9803f'}" stroke="#8a5523" stroke-width="5"/><g class="bob">${momo(65,108,.9,m.c)}${momo(135,108,.9,m.c)}${momo(100,122,1,m.c)}</g></svg>`;
+const hero=()=>`<svg viewBox="0 0 400 320" class="w-full max-w-md mx-auto">${steam(166)}<path d="M25 200v55c0 75 350 75 350 0v-55" fill="#b9803f"/><path d="M27 232q173 75 346 0M27 252q173 75 346 0" fill="none" stroke="#8a5523" stroke-width="5"/><ellipse cx="200" cy="200" rx="175" ry="65" fill="#d8a662" stroke="#8a5523" stroke-width="9"/><g class="bob">${[[140,175],[210,168],[275,185],[105,210],[180,212],[250,220]].map(a=>momo(...a,1,'#f8e7c2')).join('')}</g></svg>`;
+const cards=a=>`<div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">${a.map(m=>`<article class="flex flex-col bg-card rounded-2xl overflow-hidden border border-[#b9803f]/40 shadow-sm transition hover:shadow-xl hover:border-achar"><a href="#dish-${m.id}" class="flex flex-col flex-1"><div class="aspect-[4/3] flex items-center justify-center overflow-hidden bg-[#f6e6c4]">${art(m)}</div><div class="p-4"><h3 class="font-d text-2xl">${m.n}</h3><p class="text-base opacity-75">${m.np}, ${m.f}</p></div></a><div class="flex justify-between items-center px-4 pb-4"><b class="text-xl">Rs. ${m.p}</b><button class="btn text-base" data-add="${m.id}">Add to cart</button></div></article>`).join('')}</div>`;
+const H=t=>`<h1 class="font-d text-4xl md:text-5xl text-achar mb-6">${t}</h1>`;
+
+const INFO={
+steam:{v:[400,22,14,46,3],i:'Flour, water, minced buff, onion, ginger, garlic, coriander, timur, oil, salt',last:'Steam in a mokto for 10 to 12 minutes.'},
+jhol:{v:[450,24,16,50,4],i:'Flour, water, minced chicken, onion, ginger, garlic, tomato, sesame, soybean, timur, coriander',last:'Steam, then pour warm sesame and tomato jhol over the top.'},
+kothey:{v:[480,23,19,52,3],i:'Flour, water, minced chicken, onion, ginger, garlic, coriander, oil, salt',last:'Pan-fry the base until golden, add water, cover and steam.'},
+c:{v:[560,24,26,56,4],i:'Flour, water, minced buff, onion, capsicum, tomato, chilli sauce, soy sauce, garlic, oil',last:'Steam, fry, then toss in hot chilli sauce.'},
+veg:{v:[330,10,8,54,5],i:'Flour, water, cabbage, paneer, carrot, spring onion, ginger, garlic, oil, salt',last:'Steam in a mokto for 8 to 10 minutes.'},
+fry:{v:[500,9,24,60,4],i:'Flour, water, cabbage, carrot, onion, ginger, garlic, frying oil, salt',last:'Deep-fry until the shell is golden and crisp.'}};
+
+
+
+const info=m=>{const x=INFO[m.id],veg=m.f=='Vegetarian';const box='bg-card rounded-xl border border-[#b9803f]/40 p-5';
+return `<div class="grid md:grid-cols-2 gap-6 mt-12"><section class="${box}"><h2 class="font-d text-2xl mb-3">Ingredients</h2><ul class="flex flex-wrap gap-2">${x.i.split(', ').map(t=>`<li class="rounded-full border border-haldi px-3">${t}</li>`).join('')}</ul><p class="mt-4"><b>Allergens:</b> wheat (gluten), soy and sesame may be present in dough, filling, sauce or achar${m.id=='veg'?', plus milk (paneer)':''}. Ask before ordering.</p></section>
+<section class="${box}"><h2 class="font-d text-2xl mb-3">Nutrition per plate (10 pieces)</h2><table class="w-full">${['Calories (kcal)','Protein (g)','Fat (g)','Carbohydrate (g)','Fibre (g)'].map((n,i)=>`<tr class="border-b border-[#b9803f]/30"><th class="text-left font-normal">${n}</th><td class="text-right font-bold">${x.v[i]}</td></tr>`).join('')}</table><p class="text-base mt-3 opacity-75">Rough sample estimates, not lab tested.</p></section>
+<section class="${box}"><h2 class="font-d text-2xl mb-3">Vitamins and minerals</h2><p>${veg?'Vegetables provide vitamin A, vitamin C, vitamin K and folate. Amounts drop with cooking.':'The meat provides vitamin B12, vitamin B6, niacin, iron and zinc.'}</p></section>
+<section class="${box}"><h2 class="font-d text-2xl mb-3">How we make it</h2><ol class="list-decimal pl-5"><li>Knead flour and water, then rest the dough.</li><li>Mix the filling with spices.</li><li>Roll thin rounds, fill and pleat by hand.</li><li>${x.last}</li><li>Serve hot with achar.</li></ol></section></div>`
 
-const trips = [
-  {id:1,from:'Kathmandu',to:'Pokhara',order:420,time:'7:00 AM',duration:'6 hrs',fare:1200,battery:96,taken:[2,5,8]},
-  {id:2,from:'Kathmandu',to:'Chitwan',order:510,time:'8:30 AM',duration:'5 hrs',fare:900,battery:88,taken:[1,3,4,9]},
-  {id:3,from:'Kathmandu',to:'Pokhara',order:780,time:'1:00 PM',duration:'6 hrs',fare:1100,battery:91,taken:[6]},
-  {id:4,from:'Kathmandu',to:'Dhulikhel',order:960,time:'4:00 PM',duration:'1.5 hrs',fare:300,battery:74,taken:[7,10]}
-];
-
-let query = {};
-let currentTrip = null;
-let selectedSeats = [];
-let bookings = [];
-let bookedSeats = {};
-
-const seatCount = 11;
-
-function localDate(date) {
-  const year = date.getFullYear();
-  const month = String(date.getMonth()+1).padStart(2,'0');
-  const day = String(date.getDate()).padStart(2,'0');
-  return `${year}-${month}-${day}`;
-}
-
-const today = new Date();
-const maxDate = new Date(today);
-maxDate.setDate(maxDate.getDate()+7);
-
-$('#date').min = localDate(today);
-$('#date').max = localDate(maxDate);
-$('#date').value = localDate(today);
-
-function seatKey(trip) {
-  return `${trip.id}_${query.date}`;
-}
-
-function unavailableSeats(trip) {
-  return [...trip.taken,...(bookedSeats[seatKey(trip)] || [])];
-}
-
-function renderTrips() {
-  const sort = $('#sort').value;
-
-  const results = trips
-    .filter(t => t.from === query.from && t.to === query.to)
-    .sort((a,b) => sort === 'fare' ? a.fare-b.fare : a.order-b.order);
-
-  $('#resultText').textContent =
-    `${results.length} departures from ${query.from} to ${query.to} on ${query.date}`;
-
-  $('#empty').classList.toggle('hidden',results.length !== 0);
-
-  $('#tripList').innerHTML = results.map(trip => {
-    const available = seatCount-unavailableSeats(trip).length;
-    const canBook = available >= query.pax;
-
-    return `
-      <article class="fade-in overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-premium">
-
-        <div class="flex items-center justify-between bg-slate-50 px-6 py-4">
-          <span class="text-xs font-bold text-emerald-700">⚡ ELECTRIC VAN</span>
-          <span class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700">
-            ${available} seats left
-          </span>
-        </div>
-
-        <div class="p-6">
-          <div class="flex items-center justify-between gap-3">
-            <div>
-              <div class="text-xs text-slate-400">ROUTE</div>
-              <h3 class="mt-2 text-lg font-extrabold">${trip.from} → ${trip.to}</h3>
-            </div>
-            <div class="text-right">
-              <div class="text-xs text-slate-400">PER SEAT</div>
-              <div class="mt-1 text-2xl font-extrabold text-emerald-600">${money(trip.fare)}</div>
-            </div>
-          </div>
-
-          <div class="my-6 grid grid-cols-2 gap-4 rounded-2xl bg-slate-50 p-4">
-            <div>
-              <div class="text-xs text-slate-400">Departure</div>
-              <div class="mt-1 font-bold">${trip.time}</div>
-            </div>
-            <div>
-              <div class="text-xs text-slate-400">Duration</div>
-              <div class="mt-1 font-bold">${trip.duration}</div>
-            </div>
-          </div>
-
-          <div class="mb-5">
-            <div class="mb-2 flex justify-between text-xs font-semibold">
-              <span class="text-slate-500">Vehicle battery</span>
-              <span class="text-emerald-600">${trip.battery}%</span>
-            </div>
-            <div class="h-2 overflow-hidden rounded-full bg-slate-100">
-              <div class="h-full rounded-full bg-emerald-500" style="width:${trip.battery}%"></div>
-            </div>
-          </div>
-
-          <button data-trip="${trip.id}" ${canBook?'':'disabled'}
-            class="w-full rounded-xl bg-emerald-600 py-4 text-sm font-bold text-white transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:bg-slate-300">
-            ${canBook?'Select your seats →':'Not enough seats'}
-          </button>
-        </div>
-      </article>
-    `;
-  }).join('');
-}
-
-function steps(active) {
-  const names = ['Seats','Details','Confirm'];
-
-  return `
-    <div class="mb-8 flex items-center">
-      ${names.map((name,i) => `
-        <div class="flex flex-1 items-center ${i<2?'':'flex-none'}">
-          <div class="flex items-center gap-2">
-            <span class="flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold ${i+1<=active?'bg-emerald-600 text-white':'bg-slate-100 text-slate-400'}">${i+1}</span>
-            <span class="hidden text-xs font-bold sm:block ${i+1<=active?'text-emerald-700':'text-slate-400'}">${name}</span>
-          </div>
-          ${i<2?'<div class="mx-3 h-px flex-1 bg-slate-200"></div>':''}
-        </div>
-      `).join('')}
-    </div>
-  `;
-}
-
-function tripSummary() {
-  return `
-    <div class="mb-6 rounded-2xl bg-emerald-50 p-4">
-      <div class="text-xs font-semibold text-emerald-700">YOUR JOURNEY</div>
-      <div class="mt-2 font-extrabold">${currentTrip.from} → ${currentTrip.to}</div>
-      <div class="mt-1 text-xs text-slate-500">${query.date} · ${currentTrip.time}</div>
-    </div>
-  `;
-}
-
-function renderSeats() {
-  const unavailable = unavailableSeats(currentTrip);
-
-  let seats = '';
-
-  for(let i=1;i<=seatCount;i++) {
-    const taken = unavailable.includes(i);
-    const selected = selectedSeats.includes(i);
-
-    seats += `
-      <button type="button" data-seat="${i}"
-        aria-label="Seat ${i}${taken?' unavailable':selected?' selected':''}"
-        aria-pressed="${selected}"
-        ${taken?'disabled':''}
-        class="seat h-12 rounded-xl border text-sm font-bold ${
-          taken?'border-slate-200 bg-slate-200 text-slate-400 cursor-not-allowed':
-          selected?'selected border-emerald-600':
-          'border-slate-200 bg-white hover:border-emerald-500'
-        }">
-        ${i}
-      </button>
-    `;
-  }
-
-  $('#bookingContent').innerHTML = `
-    ${steps(1)}
-    ${tripSummary()}
-
-    <div class="mb-4 flex items-center justify-between">
-      <h3 class="font-extrabold">Choose your seats</h3>
-      <span class="text-xs text-slate-400">Driver at front ↑</span>
-    </div>
-
-    <div class="mx-auto max-w-xs rounded-t-[55px] rounded-b-3xl border-4 border-slate-200 bg-slate-50 p-5 pt-10">
-      <div class="mb-5 flex items-center justify-between text-xs font-bold text-slate-400">
-        <span>FRONT</span><span>DRIVER 🚗</span>
-      </div>
-      <div class="grid grid-cols-4 gap-3">
-        ${seats}
-      </div>
-    </div>
-
-    <div class="mt-5 flex flex-wrap justify-center gap-4 text-xs text-slate-500">
-      <span> <span class="inline-block h-3 w-3 rounded bg-white border border-slate-300"></span> Available</span>
-      <span> <span class="inline-block h-3 w-3 rounded bg-emerald-600"></span> Selected</span>
-      <span> <span class="inline-block h-3 w-3 rounded bg-slate-300"></span> Booked</span>
-    </div>
-
-    <div class="mt-7 rounded-2xl bg-slate-50 p-4">
-      <div class="flex justify-between text-sm">
-        <span class="text-slate-500">Selected seats</span>
-        <strong>${selectedSeats.join(', ') || 'None'}</strong>
-      </div>
-      <div class="mt-3 flex justify-between border-t border-slate-200 pt-3">
-        <span class="font-bold">Total fare</span>
-        <strong class="text-xl text-emerald-600">${money(selectedSeats.length*currentTrip.fare)}</strong>
-      </div>
-    </div>
-
-    <button id="continueBtn" ${selectedSeats.length!==query.pax?'disabled':''}
-      class="mt-5 w-full rounded-xl bg-emerald-600 py-4 font-bold text-white hover:bg-emerald-700 disabled:cursor-not-allowed disabled:bg-slate-300">
-      Continue to passenger details →
-    </button>
-  `;
-}
-
-function renderDetails() {
-  $('#bookingContent').innerHTML = `
-    ${steps(2)}
-    ${tripSummary()}
-
-    <h3 class="mb-5 font-extrabold">Passenger information</h3>
-
-    <form id="detailsForm" class="space-y-4">
-
-      <label class="block text-xs font-bold text-slate-600">
-        FULL NAME
-        <input id="passengerName" required maxlength="100" placeholder="Enter your full name"
-          class="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm outline-none focus:border-emerald-500">
-      </label>
-
-      <label class="block text-xs font-bold text-slate-600">
-        MOBILE NUMBER
-        <input id="phone" type="tel" required pattern="[0-9+ ]{7,15}" placeholder="+977 98XXXXXXXX"
-          class="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm outline-none focus:border-emerald-500">
-      </label>
-
-      <div class="rounded-2xl bg-slate-50 p-4 text-sm">
-        <div class="flex justify-between">
-          <span class="text-slate-500">Seats</span>
-          <strong>${selectedSeats.join(', ')}</strong>
-        </div>
-        <div class="mt-3 flex justify-between">
-          <span class="text-slate-500">Passengers</span>
-          <strong>${selectedSeats.length}</strong>
-        </div>
-        <div class="mt-3 flex justify-between border-t border-slate-200 pt-3">
-          <strong>Total amount</strong>
-          <strong class="text-lg text-emerald-600">${money(selectedSeats.length*currentTrip.fare)}</strong>
-        </div>
-      </div>
-
-      <button class="w-full rounded-xl bg-emerald-600 py-4 font-bold text-white hover:bg-emerald-700">
-        Confirm booking →
-      </button>
-
-      <button type="button" id="backBtn" class="w-full py-3 text-sm font-semibold text-slate-500">
-        ← Back to seat selection
-      </button>
-    </form>
-  `;
-}
-
-function renderConfirmation(booking) {
-  $('#bookingContent').innerHTML = `
-    ${steps(3)}
-
-    <div class="py-8 text-center">
-      <div class="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-emerald-100 text-4xl text-emerald-600">✓</div>
-
-      <h2 class="mt-5 text-2xl font-extrabold">Booking successful!</h2>
-      <p class="mt-2 text-sm text-slate-500">Your demo booking has been created.</p>
-
-      <div class="mt-8 rounded-3xl border border-dashed border-emerald-300 bg-emerald-50 p-6 text-left">
-        <div class="flex items-center justify-between">
-          <span class="font-extrabold text-emerald-800">⚡ VoltVan</span>
-          <span class="rounded-full bg-emerald-200 px-3 py-1 text-xs font-bold text-emerald-800">DEMO CONFIRMED</span>
-        </div>
-
-        <div class="my-6 border-t border-dashed border-emerald-300"></div>
-
-        <div class="text-xs text-slate-500">PASSENGER</div>
-        <div class="mt-1 font-bold">${booking.name}</div>
-
-        <div class="mt-5 text-xs text-slate-500">ROUTE</div>
-        <div class="mt-1 text-lg font-extrabold">${currentTrip.from} → ${currentTrip.to}</div>
-
-        <div class="mt-5 grid grid-cols-2 gap-4">
-          <div>
-            <div class="text-xs text-slate-500">DATE</div>
-            <div class="mt-1 font-bold">${query.date}</div>
-          </div>
-          <div>
-            <div class="text-xs text-slate-500">DEPARTURE</div>
-            <div class="mt-1 font-bold">${currentTrip.time}</div>
-          </div>
-          <div>
-            <div class="text-xs text-slate-500">SEATS</div>
-            <div class="mt-1 font-bold">${booking.seats.join(', ')}</div>
-          </div>
-          <div>
-            <div class="text-xs text-slate-500">TOTAL</div>
-            <div class="mt-1 font-extrabold text-emerald-700">${money(booking.total)}</div>
-          </div>
-        </div>
-
-        <div class="my-6 border-t border-dashed border-emerald-300"></div>
-        <div class="text-xs text-slate-500">BOOKING REFERENCE</div>
-        <div class="mt-1 font-extrabold">${booking.id}</div>
-      </div>
-
-      <button id="finishBtn" class="mt-6 w-full rounded-xl bg-emerald-600 py-4 font-bold text-white hover:bg-emerald-700">
-        Done
-      </button>
-    </div>
-  `;
-}
-
-function renderBookings() {
-  if(!bookings.length) return;
-
-  $('#bookingList').innerHTML = bookings.map(booking => `
-    <div class="fade-in rounded-3xl border border-slate-100 bg-white p-5 shadow-sm">
-      <div class="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <span class="text-xs font-bold text-emerald-600">${booking.id}</span>
-          <h3 class="mt-2 text-lg font-extrabold">${booking.from} → ${booking.to}</h3>
-          <p class="mt-1 text-sm text-slate-500">${booking.date} · ${booking.time}</p>
-          <p class="mt-2 text-xs text-slate-500">Seats: ${booking.seats.join(', ')}</p>
-        </div>
-        <div class="text-right">
-          <div class="text-xl font-extrabold text-emerald-600">${money(booking.total)}</div>
-          <span class="mt-2 inline-block rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-700">Demo booking</span>
-        </div>
-      </div>
-    </div>
-  `).join('');
-}
-
-// MOBILE NAVIGATION
-$('#menuBtn').addEventListener('click',() => {
-  $('#mobileMenu').classList.toggle('hidden');
-});
-
-$('#mobileMenu').querySelectorAll('a').forEach(link => {
-  link.addEventListener('click',() => $('#mobileMenu').classList.add('hidden'));
-});
-
-// SEARCH
-$('#searchForm').addEventListener('submit',e => {
-  e.preventDefault();
-
-  const date = $('#date').value;
-
-  if(date < localDate(today) || date > localDate(maxDate)) {
-    alert('Please select a date within the next 7 days.');
-    return;
-  }
-
-  if($('#from').value === $('#to').value) {
-    alert('Departure and destination cannot be the same.');
-    return;
-  }
-
-  query = {
-    from: $('#from').value,
-    to: $('#to').value,
-    date,
-    pax: Number($('#pax').value)
-  };
-
-  renderTrips();
-  $('#trips').scrollIntoView({behavior:'smooth'});
-});
-
-$('#sort').addEventListener('change',renderTrips);
-
-// BOOKING INTERACTIONS
-document.addEventListener('click',e => {
-  const tripButton = e.target.closest('[data-trip]');
-  const seatButton = e.target.closest('[data-seat]');
-
-  if(tripButton) {
-    currentTrip = trips.find(t => t.id === Number(tripButton.dataset.trip));
-    selectedSeats = [];
-
-    renderSeats();
-    $('#bookingDialog').showModal();
-  }
-
-  if(seatButton && !seatButton.disabled) {
-    const seat = Number(seatButton.dataset.seat);
-
-    if(selectedSeats.includes(seat)) {
-      selectedSeats = selectedSeats.filter(s => s !== seat);
-    } else if(selectedSeats.length < query.pax) {
-      selectedSeats.push(seat);
-    }
-
-    renderSeats();
-  }
-
-  if(e.target.closest('#continueBtn')) {
-    renderDetails();
-  }
-
-  if(e.target.closest('#backBtn')) {
-    renderSeats();
-  }
-
-  if(e.target.closest('#finishBtn')) {
-    $('#bookingDialog').close();
-    $('#bookings').scrollIntoView({behavior:'smooth'});
-  }
-});
-
-// CONFIRM BOOKING
-$('#bookingContent').addEventListener('submit',e => {
-  if(e.target.id !== 'detailsForm') return;
-
-  e.preventDefault();
-
-  const name = $('#passengerName').value.trim();
-  const phone = $('#phone').value.trim();
-
-  if(!name || !phone) return;
-
-  const booking = {
-    id: 'VV' + Date.now().toString().slice(-8),
-    name,
-    phone,
-    from: currentTrip.from,
-    to: currentTrip.to,
-    date: query.date,
-    time: currentTrip.time,
-    seats: [...selectedSeats],
-    total: selectedSeats.length*currentTrip.fare
-  };
-
-  // Demo-only client-side reservation.
-  bookedSeats[seatKey(currentTrip)] = [
-    ...(bookedSeats[seatKey(currentTrip)] || []),
-    ...selectedSeats
-  ];
-
-  bookings.unshift(booking);
-
-  renderConfirmation(booking);
-  renderBookings();
-  renderTrips();
-});
-
-$('#closeDialog').addEventListener('click',() => {
-  $('#bookingDialog').close();
-});
-
-$('#bookingDialog').addEventListener('click',e => {
-  if(e.target === $('#bookingDialog')) {
-    $('#bookingDialog').close();
-  }
-});
-
-// INITIAL RENDER
-query = {
-  from: 'Kathmandu',
-  to: 'Pokhara',
-  date: $('#date').value,
-  pax: 1
 };
 
-renderTrips();
-</script>
 
+const views={
+home:()=>`<section class="grid md:grid-cols-2 items-center gap-6 rounded-3xl bg-achar text-[#fbf0da] p-6 pt-12 md:p-14 overflow-hidden"><div class="text-center md:text-left"><h1 class="font-d text-5xl md:text-7xl text-haldi leading-tight">तातो तातो म:म:</h1><p class="text-2xl my-4">Pleated by hand, steamed hot and served with fiery achar, the Nepali way.</p><div class="flex flex-wrap gap-3 justify-center md:justify-start"><a href="#menu" class="btn !bg-haldi !text-[#3a1c12]">Order momo</a><a href="#dish-jhol" class="btn border-2 border-[#fbf0da]">Try jhol momo</a></div></div><div><img src="https://as1.ftcdn.net/v2/jpg/06/97/13/92/1000_F_697139207_4EqVgEwMCggGS1mQdEXcwg7U4OMEVKrQ.jpg" alt="Nepali momo" class="bob w-full aspect-square object-cover rounded-full border-[12px] border-[#d8a662]" onerror="this.outerHTML=hero()"></div></section>
+<a href="#menu" class="feature block relative overflow-hidden rounded-3xl border-4 border-haldi mt-10 h-80 md:h-96 bg-achar text-white"><img src="https://as2.ftcdn.net/v2/jpg/08/57/96/69/1000_F_857966901_AOxsabOEJ989X4ipo3M7UJ7fHcqME3nh.jpg" alt="Nepali momo served hot" class="zoom absolute inset-0 w-full h-full object-cover" onerror="this.remove()"><svg class="absolute inset-x-0 top-6 mx-auto w-64" viewBox="50 0 120 90" aria-hidden="true">${steam(64)}</svg><span class="shine"></span><span class="absolute inset-x-0 bottom-0 p-6 bg-gradient-to-t from-black/80"><span class="block font-d text-3xl md:text-4xl text-haldi">प्लेटभरि माया</span><span>A plate full of love. See all our momos.</span></span></a>
+<div class="flex items-end justify-between mt-14 mb-6"><h2 class="font-d text-3xl">Today’s favourites</h2><a href="#menu" class="underline">View full menu</a></div>${cards(M.slice(0,3))}
+<h2 class="font-d text-3xl mt-16 mb-6">How your momo is made</h2><ol class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 list-decimal list-inside">${['Knead the dough and roll thin rounds','Mix the filling with timur, ginger and garlic','Pleat each momo by hand','Steam in the mokto and serve with achar'].map(s=>`<li class="bg-card rounded-xl border-t-4 border-haldi p-4">${s}</li>`).join('')}</ol>`,
+menu:(f='All')=>`${H('Our menu')}<div class="flex gap-2 flex-wrap mb-6">${['All','Buff','Chicken','Vegetarian'].map(x=>`<button data-filter="${x}" aria-pressed="${x==f}" class="px-4 py-1 rounded-full border-2 border-achar ${x==f?'bg-achar text-white':''}">${x}</button>`).join('')}</div>${cards(M.filter(m=>f=='All'||m.f==f))}`,
+dish:id=>{const m=M.find(x=>x.id==id)||M[0];return `<a href="#menu" class="underline">Back to menu</a><div class="grid md:grid-cols-2 gap-8 mt-4 items-center">${art(m)}<div>${H(m.n)}<p class="font-d text-2xl">${m.np}</p><p class="my-4">${m.d}</p><p>10 pieces, ${m.f}</p><p class="text-3xl font-extrabold my-3">Rs. ${m.p}</p><button class="btn" data-add="${m.id}">Add to cart</button></div></div>${info(m)}<h2 class="font-d text-3xl my-8">You may also like</h2>${cards(M.filter(x=>x!=m).slice(0,3))}`},
+order:()=>{const k=Object.keys(cart).filter(i=>M.some(m=>m.id==i));if(!k.length)return H('Your cart is empty')+`<a href="#menu" class="btn">Choose your momos</a>`;let t=0;return `${H('Your order')}<div class="grid md:grid-cols-2 gap-8"><div>${k.map(i=>{const m=M.find(x=>x.id==i);t+=m.p*cart[i];return `<div class="flex items-center gap-3 border-b border-[#b9803f]/40 py-3"><b class="mr-auto">${m.n}</b><button aria-label="Remove one" data-q="${i},-1" class="btn !px-4">−</button>${cart[i]}<button aria-label="Add one" data-q="${i},1" class="btn !px-4">+</button><span>Rs. ${m.p*cart[i]}</span></div>`}).join('')}<p class="text-2xl font-extrabold mt-4">Total: Rs. ${t}</p></div><form id="order" class="space-y-3"><input class="field" required placeholder="Your name" aria-label="Your name"><input class="field" required type="tel" pattern="9[678][0-9]{8}" placeholder="Mobile number (98XXXXXXXX)" aria-label="Mobile number"><input class="field" required placeholder="Delivery address" aria-label="Delivery address"><select class="field" aria-label="Spice level"><option>Medium achar</option><option>Mild achar</option><option>Extra piro (spicy)</option></select><select class="field" aria-label="Payment"><option>Cash on delivery</option><option>eSewa</option><option>Khalti</option></select><button class="btn w-full">Place order</button></form></div>`},
+about:()=>`${H('From our kitchen to your plate')}<div class="grid md:grid-cols-2 gap-8 items-center"><div class="space-y-4"><p>Momo came to the Kathmandu Valley through generations of trade with Tibet, and Nepal made it its own with local spices and achar.</p><p>Today it is the food of college breaks, family evenings and roadside stalls. MoMo Ghar (the momo house) is built around that shared plate.</p><p class="font-d text-2xl text-dhaniya">एक प्लेट म:म:, धेरै कुराकानी<br><span class="font-b text-lg">One plate of momo, plenty of conversation.</span></p></div>${hero()}</div>`,
+contact:()=>`${H('Visit or write to us')}<div class="grid md:grid-cols-2 gap-8"><div class="space-y-2"><p><b>Address:</b> Your street, Kathmandu</p><p><b>Phone:</b> 98XXXXXXXX</p><p><b>Open:</b> 10:00 am to 9:00 pm daily</p><p>These are sample details to replace with your own.</p></div><form id="contact" class="space-y-3"><input class="field" required placeholder="Your name" aria-label="Your name"><input class="field" required type="email" placeholder="Email" aria-label="Email"><textarea class="field" required rows="4" placeholder="Message" aria-label="Message"></textarea><button class="btn">Send message</button></form></div>`
+};
+
+function render(arg){const [r,id]=location.hash.slice(1).split('-');const v=views[r]?r:'home';$('#app').innerHTML=`<div class="page">${views[v](v=='dish'?id:arg)}</div>`}
+function save(){try{localStorage.setItem('momo',JSON.stringify(cart))}catch(e){}const c=$('#count');c.textContent=Object.values(cart).reduce((a,b)=>a+b,0);c.classList.remove('pop');c.offsetWidth;c.classList.add('pop')}
+let timer;function toast(t){const e=$('#toast');e.textContent=t;e.style.opacity=1;clearTimeout(timer);timer=setTimeout(()=>e.style.opacity=0,2500)}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const {add,q,filter}=b.dataset;
+if(add){cart[add]=(cart[add]||0)+1;save();toast('Added to cart')}
+if(q){const [i,n]=q.split(',');cart[i]+=+n;if(cart[i]<1)delete cart[i];save();render()}
+if(filter)render(filter)});
+document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id=='order'){cart={};save();$('#app').innerHTML=`<div class="page text-center">${H('धन्यवाद! Demo order placed')}<p>This is a preview, so nothing was sent or charged.</p>${hero()}</div>`;scrollTo(0,0)}else{e.target.reset();toast('Demo only: message not sent')}});
+addEventListener('hashchange',()=>{render();scrollTo(0,0)});save();render();
+</script>
 </body>
 </html>
